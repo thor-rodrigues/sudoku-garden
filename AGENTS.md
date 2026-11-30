@@ -14,6 +14,7 @@ A mobile-first, cute cartoon-styled Sudoku game. Built with Next.js and [UI SDK]
 
 ## Conventions
 
+- Use Bun for everything: `bun install`, `bun run <script>`, `bunx`. Never npm or npx.
 - Commits use [Conventional Commits](https://www.conventionalcommits.org), all lowercase: `feat: add number pad`, `fix(board): highlight peers on select`.
 - Write the least code that does the job. Prefer deleting code over adding it, and no abstractions before they're needed.
 - Comments only where a developer would otherwise make a mistake. Never comment what the code already says.
