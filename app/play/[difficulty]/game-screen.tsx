@@ -77,7 +77,7 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-[430px] flex-1 flex-col gap-3.5 px-4 pt-4 pb-4">
+    <main className="mx-auto flex w-full max-w-[430px] flex-1 flex-col gap-3 px-4 pt-2 pb-3">
       <header className="flex items-center gap-3">
         <Link href="/garden" aria-label="Back to garden" className="press-md grid size-11 place-items-center rounded-full bg-surface-raised text-ink">
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
@@ -170,18 +170,18 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
         </section>
       ) : (
         <>
-          <div className="mt-1 grid grid-cols-3 gap-2.5">
-            <button type="button" onClick={() => update(undo(game))} className="press-md min-h-11.5 rounded-control bg-lilac-pale text-tool font-extrabold">
+          <div className="grid grid-cols-3 gap-2.5">
+            <button type="button" onClick={() => update(undo(game))} className="press-md min-h-11 rounded-control bg-lilac-pale text-tool font-extrabold">
               Undo
             </button>
             <Toggle
               pressed={notes}
               onPressedChange={setNotes}
-              className="press-md min-h-11.5 rounded-control bg-sky-pale text-tool font-extrabold text-ink data-pressed:translate-[3px] data-pressed:bg-sky data-pressed:shadow-none"
+              className="press-md min-h-11 rounded-control bg-sky-pale text-tool font-extrabold text-ink data-pressed:translate-[3px] data-pressed:bg-sky data-pressed:shadow-none"
             >
               Notes
             </Toggle>
-            <button type="button" onClick={() => update(hint(game, selected))} className="press-md min-h-11.5 rounded-control bg-sun-pale text-tool font-extrabold">
+            <button type="button" onClick={() => update(hint(game, selected))} className="press-md min-h-11 rounded-control bg-sun-pale text-tool font-extrabold">
               Hint
             </button>
           </div>
@@ -195,7 +195,7 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
                   type="button"
                   aria-label={notes ? `Note ${d}` : `Place ${d}`}
                   onClick={() => update(notes ? toggleNote(game, selected, d) : place(game, selected, d))}
-                  className={`press-md flex h-14 flex-col items-center justify-center rounded-control bg-surface-raised ${left ? "" : "opacity-45"}`}
+                  className={`press-md flex h-13 flex-col items-center justify-center rounded-control bg-surface-raised ${left ? "" : "opacity-45"}`}
                 >
                   <span className="font-display text-digit-key font-semibold">{d}</span>
                   <span className="text-micro font-extrabold text-ink-soft">{left ? `${left} left` : "done"}</span>
@@ -206,7 +206,7 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
               type="button"
               aria-label="Erase"
               onClick={() => update(erase(game, selected))}
-              className="press-md flex h-14 flex-col items-center justify-center rounded-control bg-petal-pale"
+              className="press-md flex h-13 flex-col items-center justify-center rounded-control bg-petal-pale"
             >
               <span className="font-display text-digit-key font-semibold">×</span>
               <span className="text-micro font-extrabold text-ink-soft">erase</span>
