@@ -13,7 +13,9 @@ import {
 } from "@ui-sdk/react/alert-dialog";
 import { clock, isOver, squaresLeft } from "@/lib/game";
 import { flowers, save, useProgress, useSaved } from "@/lib/store";
+import { stickers } from "@/lib/stickers";
 import { difficultyNames } from "@/lib/sudoku";
+import StickerArt from "../sticker-art";
 
 const spots = [
   [11, 46],
@@ -34,7 +36,10 @@ export default function Home() {
   const router = useRouter();
   const stored = useSaved();
   const saved = stored && !isOver(stored.game) ? stored : null;
-  const count = flowers(useProgress());
+  const progress = useProgress();
+  const count = flowers(progress);
+  const shelf = [...stickers].sort((a, b) => Number(!progress.stickers[a.id]) - Number(!progress.stickers[b.id])).slice(0, 6);
+  const collected = stickers.filter((s) => progress.stickers[s.id]).length;
 
   return (
     <main className="relative mx-auto flex w-full max-w-[430px] flex-1 flex-col gap-5 overflow-hidden px-5 pt-14 pb-8">
@@ -119,6 +124,20 @@ export default function Home() {
           <PlusIcon />
         </Link>
       )}
+
+      <Link href="/stickers" className="mt-auto flex flex-col gap-2.5 rounded-panel border-2 border-line bg-surface-raised px-4 py-3.5 text-ink hover:border-line-locked">
+        <span className="flex items-baseline justify-between">
+          <span className="font-display text-section font-semibold">My stickers</span>
+          <span className="text-meta font-extrabold text-leaf">
+            {collected} of {stickers.length} · See all
+          </span>
+        </span>
+        <span className="flex justify-between">
+          {shelf.map((s, i) => (
+            <StickerArt key={s.id} id={s.id} earned={Boolean(progress.stickers[s.id])} size={44} tilt={[-6, 4, -3, 5, -4, 3][i]} />
+          ))}
+        </span>
+      </Link>
     </main>
   );
 }

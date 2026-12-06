@@ -1,11 +1,9 @@
 import { useMemo, useSyncExternalStore } from "react";
 import type { Game } from "./game";
-import type { Difficulty } from "./sudoku";
+import { applyWin, emptyProgress, type Progress, type Win } from "./stickers";
 
 export type Saved = { game: Game; seconds: number };
-export type Progress = { wins: Record<Difficulty, number> };
 
-const noProgress: Progress = { wins: { seedling: 0, sprout: 0, bud: 0, bloom: 0 } };
 const listeners = new Set<() => void>();
 
 const raw = (key: string) => {
@@ -30,20 +28,29 @@ const subscribe = (notify: () => void) => {
 };
 
 // Next.js can keep a visited screen alive, so screens must follow storage instead of reading it once.
-function useStored<T>(key: string, fallback: T): T {
-  const value = useSyncExternalStore(subscribe, () => raw(key), () => null);
-  return useMemo(() => (value ? JSON.parse(value) : fallback), [value, fallback]);
+function useStored(key: string) {
+  return useSyncExternalStore(subscribe, () => raw(key), () => null);
 }
 
+// Progress saved before stickers existed has only `wins`.
+const parseProgress = (value: string | null): Progress => ({ ...emptyProgress, ...JSON.parse(value ?? "{}") });
+
 export const save = (saved: Saved | null) => write("saved-game", saved);
-export const useSaved = () => useStored<Saved | null>("saved-game", null);
 
-export const useProgress = () => useStored("progress", noProgress);
+export function useSaved(): Saved | null {
+  const value = useStored("saved-game");
+  return useMemo(() => (value ? JSON.parse(value) : null), [value]);
+}
 
-export function recordWin(difficulty: Difficulty) {
-  const progress: Progress = JSON.parse(raw("progress") ?? JSON.stringify(noProgress));
-  progress.wins[difficulty]++;
+export function useProgress() {
+  const value = useStored("progress");
+  return useMemo(() => parseProgress(value), [value]);
+}
+
+export function recordWin(win: Win) {
+  const { progress, earned } = applyWin(parseProgress(raw("progress")), win);
   write("progress", progress);
+  return earned;
 }
 
 export const flowers = (progress: Progress) => Object.values(progress.wins).reduce((a, b) => a + b, 0);

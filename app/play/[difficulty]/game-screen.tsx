@@ -24,6 +24,7 @@ import {
 } from "@/lib/game";
 import { recordWin, save, useSaved, type Saved } from "@/lib/store";
 import { difficultyNames, type Difficulty } from "@/lib/sudoku";
+import StickerArt from "../../sticker-art";
 
 const digits = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 const box = (i: number) => Math.floor(i / 27) * 3 + Math.floor((i % 9) / 3);
@@ -58,8 +59,9 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
   function update(next: GameState) {
     setGame(next);
     if (isSolved(next) && !isSolved(game)) {
-      recordWin(difficulty);
-      router.replace(`/solved?d=${difficulty}&t=${seconds}&m=${next.mistakes}&h=${next.hints}`);
+      const { mistakes, hints, usedNotes } = next;
+      const earned = recordWin({ difficulty, at: new Date(), seconds, mistakes, hints, usedNotes });
+      router.replace(`/solved?d=${difficulty}&t=${seconds}&m=${mistakes}&h=${hints}&s=${earned.join(",")}`);
     }
   }
 
@@ -86,6 +88,13 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
           <h1 className="font-display text-section font-semibold">{difficultyNames[difficulty]}</h1>
           <span className="text-meta text-ink-muted tabular-nums">{clock(seconds)}</span>
         </div>
+        <Link
+          href="/stickers"
+          className="press-md ml-auto flex h-11 items-center gap-1.5 rounded-full bg-sun-pale pr-3 pl-1.5 font-display text-label font-semibold text-ink"
+        >
+          <StickerArt id="ladybug-luck" earned size={30} tilt={-8} />
+          Stickers
+        </Link>
       </header>
 
       <div className="flex items-center gap-2.5">
