@@ -103,6 +103,12 @@ Fredoka (display) and Nunito (body), both from Google Fonts (`next/font/google`)
 - Warnings name what is lost; locked things say how to unlock them.
 - No emoji. Join short facts with a middle dot: "Sprout · 04:12 · 38 left".
 
+## Music
+
+- The theme is `public/audio/theme.mp3`, looped. It is the user's own composition; never generate or add music.
+- It starts on the first tap or key press (iPhones block sound before that), pauses when the app goes to the background, and resumes when it comes back.
+- The round Music switch sits top-left on the title screen and Home. Its on/off choice is saved on the device; music is on by default.
+
 ## Icons and illustration
 
 - UI icons: inline stroke SVG, 24px viewBox, 2.2 to 2.6px stroke, round caps and joins, `currentColor`.

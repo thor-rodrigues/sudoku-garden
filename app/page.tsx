@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SoundToggle from "./sound-toggle";
 import StartOnAnyKey from "./start-on-any-key";
 
 const flowers = [8, 26, 50, 74, 92];
@@ -7,6 +8,7 @@ export default function Title() {
   return (
     <main className="relative mx-auto flex w-full max-w-[430px] flex-1 flex-col items-center overflow-hidden px-6">
       <StartOnAnyKey href="/garden" />
+      <SoundToggle className="absolute top-3 left-5" />
       <img src="/art/sun.svg" alt="" className="absolute -top-6 -right-6 size-36" />
 
       <div className="flex flex-1 items-center">

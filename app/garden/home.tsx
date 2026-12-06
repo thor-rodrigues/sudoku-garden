@@ -15,6 +15,7 @@ import { clock, isOver, squaresLeft } from "@/lib/game";
 import { flowers, save, useProgress, useSaved } from "@/lib/store";
 import { stickers } from "@/lib/stickers";
 import { difficultyNames } from "@/lib/sudoku";
+import SoundToggle from "../sound-toggle";
 import StickerArt from "../sticker-art";
 
 const spots = [
@@ -42,8 +43,9 @@ export default function Home() {
   const collected = stickers.filter((s) => progress.stickers[s.id]).length;
 
   return (
-    <main className="relative mx-auto flex w-full max-w-[430px] flex-1 flex-col gap-5 overflow-hidden px-5 pt-14 pb-8">
+    <main className="relative mx-auto flex w-full max-w-[430px] flex-1 flex-col gap-5 overflow-hidden px-5 pt-17 pb-8">
       <img src="/art/sun.svg" alt="" className="absolute -top-7 -right-6 size-30" />
+      <SoundToggle className="absolute top-3 left-5" />
 
       <header className="flex flex-col gap-0.5">
         <p className="text-body text-ink-muted">{greeting()}, Ines</p>
