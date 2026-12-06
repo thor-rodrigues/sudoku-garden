@@ -1,10 +1,12 @@
-import { Button } from "@ui-sdk/react/button";
-
 export default function Home() {
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-6 p-6">
-      <h1 className="text-3xl font-semibold">Ines&apos; Sudoku Garden</h1>
-      <Button className="rounded-full bg-green-600 px-6 py-3 text-white">Play</Button>
+    <main className="flex flex-1 flex-col gap-0.5 px-5 pt-14">
+      <p className="text-body text-ink-muted">Good evening, Ines</p>
+      <h1 className="font-display text-display font-semibold">
+        Your Sudoku
+        <br />
+        Garden
+      </h1>
     </main>
   );
 }

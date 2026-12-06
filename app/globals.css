@@ -1,3 +1,96 @@
 @layer ui-sdk;
 @import "tailwindcss";
 @import "@ui-sdk/core/web.css" layer(components);
+
+@theme inline {
+  --font-display: var(--font-fredoka), Nunito, system-ui, sans-serif;
+  --font-body: var(--font-nunito), system-ui, sans-serif;
+}
+
+@theme {
+  --color-surface: #fbf5e6;
+  --color-surface-raised: #ffffff;
+  --color-surface-locked: #f4eedf;
+  --color-ink: #2e3a28;
+  --color-ink-muted: #5e6b55;
+  --color-ink-soft: #4b5843;
+  --color-ink-locked: #6e6253;
+  --color-line: #eadfc4;
+  --color-line-locked: #c9b48f;
+  --color-board-gap: #e6dcc3;
+  --color-board-frame: #9cc47c;
+  --color-leaf: #3f7a3c;
+  --color-leaf-deep: #2e5e2b;
+  --color-leaf-light: #7db36a;
+  --color-leaf-pale: #dcebc9;
+  --color-on-leaf: #ffffff;
+  --color-cell-peer: #f1f6e8;
+  --color-cell-match: #cfe3b4;
+  --color-cell-selected: #f9cfdb;
+  --color-digit-player: #b23a5e;
+  --color-digit-wrong: #c2410c;
+  --color-petal: #e07a93;
+  --color-petal-pale: #f9d3dc;
+  --color-sun: #f4c35b;
+  --color-sun-pale: #fce3a6;
+  --color-lilac: #9c8fe0;
+  --color-lilac-pale: #dcd6f5;
+  --color-sky: #6fb3d9;
+  --color-sky-pale: #cfe6f3;
+  --color-marigold: #f2a65a;
+  --color-coral: #eb6f5c;
+  --color-coral-soft: #f28b7a;
+  --color-soil: #c9a77a;
+  --color-clay: #d98b5f;
+  --color-grass: #b5d396;
+  --color-scrim: rgb(46 58 40 / 0.5);
+
+  --text-display: 36px;
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.5px;
+  --text-headline: 30px;
+  --text-headline--line-height: 1.1;
+  --text-title: 28px;
+  --text-title--line-height: 1.1;
+  --text-section: 20px;
+  --text-section--line-height: 1.2;
+  --text-button-lg: 19px;
+  --text-button-lg--line-height: 1.2;
+  --text-button: 18px;
+  --text-button--line-height: 1.2;
+  --text-label: 15px;
+  --text-label--line-height: 1.2;
+  --text-digit-cell: 22px;
+  --text-digit-cell--line-height: 1;
+  --text-digit-key: 24px;
+  --text-digit-key--line-height: 1;
+  --text-body: 16px;
+  --text-body--line-height: 1.45;
+  --text-meta: 14px;
+  --text-meta--line-height: 1.35;
+  --text-tool: 15px;
+  --text-tool--line-height: 1.2;
+  --text-eyebrow: 13px;
+  --text-eyebrow--line-height: 1.2;
+  --text-eyebrow--letter-spacing: 0.6px;
+  --text-micro: 11px;
+  --text-micro--line-height: 1.2;
+
+  --radius-cell: 12px;
+  --radius-control: 16px;
+  --radius-tile: 20px;
+  --radius-card: 22px;
+  --radius-panel: 28px;
+
+  --shadow-press-sm: 2px 2px 0 var(--color-ink);
+  --shadow-press-md: 3px 3px 0 var(--color-ink);
+  --shadow-press-lg: 4px 4px 0 var(--color-ink);
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-weight: 700;
+  -webkit-tap-highlight-color: transparent;
+}
