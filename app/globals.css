@@ -25,8 +25,9 @@
   --color-cell-peer: #f1f6e8;
   --color-cell-match: #cfe3b4;
   --color-cell-selected: #f9cfdb;
-  --color-digit-player: #b23a5e;
-  --color-digit-wrong: #c2410c;
+  --color-cell-wrong: #fbd3cc;
+  --color-digit-player: #2e5e2b;
+  --color-digit-wrong: #b42318;
   --color-petal: #e07a93;
   --color-petal-pale: #f9d3dc;
   --color-sun: #f4c35b;

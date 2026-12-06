@@ -38,8 +38,9 @@ Use these as CSS custom properties (and Tailwind theme values). Never hard-code 
 | `cell-peer` | `#F1F6E8` | Row, column and box of the selected cell |
 | `cell-match` | `#CFE3B4` | Cells with the selected digit |
 | `cell-selected` | `#F9CFDB` | Selected cell |
-| `digit-player` | `#B23A5E` | Digits the player entered |
-| `digit-wrong` | `#C2410C` | Wrong digits |
+| `cell-wrong` | `#FBD3CC` | Background of a cell holding a wrong digit, whatever else is highlighted |
+| `digit-player` | `#2E5E2B` | Digits the player entered (deep green, never a red) |
+| `digit-wrong` | `#B42318` | Wrong digits, always on `cell-wrong`; a selected wrong cell adds a 2px inset `ink` ring |
 | `petal` / `petal-pale` | `#E07A93` / `#F9D3DC` | Pink flowers / Bud card, Erase key, New badge |
 | `sun` / `sun-pale` | `#F4C35B` / `#FCE3A6` | Sun, flower centres / Sprout card, Hint, Stickers button |
 | `lilac` / `lilac-pale` | `#9C8FE0` / `#DCD6F5` | Lilac flowers / Bloom card, Undo |

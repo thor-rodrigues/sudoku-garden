@@ -68,10 +68,10 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
 
   function cellClass(i: number) {
     const peer = i !== selected && (i % 9 === selected % 9 || Math.floor(i / 9) === Math.floor(selected / 9) || box(i) === box(selected));
+    if (isWrong(game, i)) return `bg-cell-wrong text-digit-wrong font-semibold ${i === selected ? "ring-2 ring-ink ring-inset" : ""}`;
     const background =
       i === selected ? "bg-cell-selected" : value && game.values[i] === value ? "bg-cell-match" : peer ? "bg-cell-peer" : "bg-surface-raised";
-    const colour = game.puzzle[i] ? "text-ink font-semibold" : isWrong(game, i) ? "text-digit-wrong font-medium" : "text-digit-player font-medium";
-    return `${background} ${colour}`;
+    return `${background} ${game.puzzle[i] ? "text-ink font-semibold" : "text-digit-player font-medium"}`;
   }
 
   return (
