@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { notFound, useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Progress, ProgressIndicator, ProgressTrack } from "@ui-sdk/react/progress";
 import { Toggle } from "@ui-sdk/react/toggle";
 import {
   MAX_MISTAKES,
+  clock,
   erase,
   hasNote,
   hint,
@@ -19,21 +20,31 @@ import {
   squaresLeft,
   toggleNote,
   undo,
+  type Game as GameState,
 } from "@/lib/game";
-import type { Difficulty } from "@/lib/sudoku";
+import { recordWin, save, useSaved, type Saved } from "@/lib/store";
+import { difficultyNames, type Difficulty } from "@/lib/sudoku";
 
-const names: Record<Difficulty, string> = { seedling: "Seedling", sprout: "Sprout", bud: "Bud", bloom: "Bloom" };
 const digits = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 const box = (i: number) => Math.floor(i / 27) * 3 + Math.floor((i % 9) / 3);
-const clock = (s: number) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 
 export default function GameScreen() {
   const { difficulty } = useParams<{ difficulty: Difficulty }>();
-  if (!(difficulty in names)) notFound();
-  const [game, setGame] = useState(() => newGame(difficulty));
-  const [selected, setSelected] = useState(() => game.puzzle.indexOf(0));
+  const saved = useSaved();
+  // Not notFound(): this also runs while navigating away, and Next's 404 styles would stay behind.
+  if (!(difficulty in difficultyNames)) return null;
+  const mine = saved?.game.difficulty === difficulty ? saved : null;
+  // Keyed by the saved puzzle so a screen Next kept alive restarts when another game is planted.
+  return <Game key={mine ? mine.game.puzzle.join("") : "new"} difficulty={difficulty} saved={mine} />;
+}
+
+function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | null }) {
+  const router = useRouter();
+  const [start] = useState(() => (saved && !isOver(saved.game) ? saved : { game: newGame(difficulty), seconds: 0 }));
+  const [game, setGame] = useState(start.game);
+  const [seconds, setSeconds] = useState(start.seconds);
+  const [selected, setSelected] = useState(() => game.values.findIndex((v, i) => v !== game.solution[i]));
   const [notes, setNotes] = useState(false);
-  const [seconds, setSeconds] = useState(0);
   const over = isOver(game);
 
   useEffect(() => {
@@ -41,6 +52,16 @@ export default function GameScreen() {
     const id = setInterval(() => document.visibilityState === "visible" && setSeconds((s) => s + 1), 1000);
     return () => clearInterval(id);
   }, [over]);
+
+  useEffect(() => save({ game, seconds }), [game, seconds]);
+
+  function update(next: GameState) {
+    setGame(next);
+    if (isSolved(next) && !isSolved(game)) {
+      recordWin(difficulty);
+      router.replace(`/solved?d=${difficulty}&t=${seconds}&m=${next.mistakes}&h=${next.hints}`);
+    }
+  }
 
   const value = game.values[selected];
   const filled = 81 - squaresLeft(game);
@@ -62,7 +83,7 @@ export default function GameScreen() {
           </svg>
         </Link>
         <div className="flex flex-col">
-          <h1 className="font-display text-section font-semibold">{names[difficulty]}</h1>
+          <h1 className="font-display text-section font-semibold">{difficultyNames[difficulty]}</h1>
           <span className="text-meta text-ink-muted tabular-nums">{clock(seconds)}</span>
         </div>
       </header>
@@ -122,21 +143,16 @@ export default function GameScreen() {
       </div>
 
       {over ? (
-        <section className="mt-1 flex flex-col items-center gap-3.5 text-center">
-          <h2 className="font-display text-headline font-semibold">{isSolved(game) ? "A new flower bloomed!" : "Out of leaves"}</h2>
-          <p className="text-body text-ink-muted">
-            {isSolved(game) ? `Solved in ${clock(seconds)}` : "This puzzle wilted. Plant a fresh one?"}
-          </p>
+        <section hidden={isSolved(game)} className="mt-1 flex flex-col items-center gap-3.5 text-center">
+          <h2 className="font-display text-headline font-semibold">Out of leaves</h2>
+          <p className="text-body text-ink-muted">This puzzle wilted. Plant a fresh one?</p>
           <div className="flex w-full flex-col gap-3.5">
             <button
               type="button"
-              onClick={() => {
-                setGame(newGame(difficulty));
-                setSeconds(0);
-              }}
+              onClick={() => save({ game: newGame(difficulty), seconds: 0 })}
               className="press-lg min-h-14 rounded-full bg-leaf font-display text-button-lg font-semibold text-on-leaf"
             >
-              Play another
+              Try a new puzzle
             </button>
             <Link href="/" className="press-md grid min-h-13 place-items-center rounded-full bg-surface-raised font-display text-button font-semibold">
               Back to my garden
@@ -146,7 +162,7 @@ export default function GameScreen() {
       ) : (
         <>
           <div className="mt-1 grid grid-cols-3 gap-2.5">
-            <button type="button" onClick={() => setGame(undo)} className="press-md min-h-11.5 rounded-control bg-lilac-pale text-tool font-extrabold">
+            <button type="button" onClick={() => update(undo(game))} className="press-md min-h-11.5 rounded-control bg-lilac-pale text-tool font-extrabold">
               Undo
             </button>
             <Toggle
@@ -156,7 +172,7 @@ export default function GameScreen() {
             >
               Notes
             </Toggle>
-            <button type="button" onClick={() => setGame((g) => hint(g, selected))} className="press-md min-h-11.5 rounded-control bg-sun-pale text-tool font-extrabold">
+            <button type="button" onClick={() => update(hint(game, selected))} className="press-md min-h-11.5 rounded-control bg-sun-pale text-tool font-extrabold">
               Hint
             </button>
           </div>
@@ -169,7 +185,7 @@ export default function GameScreen() {
                   key={d}
                   type="button"
                   aria-label={notes ? `Note ${d}` : `Place ${d}`}
-                  onClick={() => setGame((g) => (notes ? toggleNote(g, selected, d) : place(g, selected, d)))}
+                  onClick={() => update(notes ? toggleNote(game, selected, d) : place(game, selected, d))}
                   className={`press-md flex h-14 flex-col items-center justify-center rounded-control bg-surface-raised ${left ? "" : "opacity-45"}`}
                 >
                   <span className="font-display text-digit-key font-semibold">{d}</span>
@@ -180,7 +196,7 @@ export default function GameScreen() {
             <button
               type="button"
               aria-label="Erase"
-              onClick={() => setGame((g) => erase(g, selected))}
+              onClick={() => update(erase(game, selected))}
               className="press-md flex h-14 flex-col items-center justify-center rounded-control bg-petal-pale"
             >
               <span className="font-display text-digit-key font-semibold">×</span>

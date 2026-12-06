@@ -1,5 +1,7 @@
 export type Grid = number[];
 export type Difficulty = "seedling" | "sprout" | "bud" | "bloom";
+export const difficulties: Difficulty[] = ["seedling", "sprout", "bud", "bloom"];
+export const difficultyNames: Record<Difficulty, string> = { seedling: "Seedling", sprout: "Sprout", bud: "Bud", bloom: "Bloom" };
 
 const cells = [...Array(81).keys()];
 const rows = [...Array(9).keys()].map((r) => cells.filter((i) => Math.floor(i / 9) === r));

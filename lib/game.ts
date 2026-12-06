@@ -87,6 +87,9 @@ export const isOver = (game: Game) => game.mistakes >= MAX_MISTAKES || isSolved(
 
 export const squaresLeft = (game: Game) => game.values.filter((v, i) => v !== game.solution[i]).length;
 
+export const clock = (seconds: number) =>
+  `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+
 export function remaining(game: Game, digit: number) {
   return 9 - game.values.filter((v, i) => v === digit && v === game.solution[i]).length;
 }
