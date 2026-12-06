@@ -1,0 +1,124 @@
+# Design
+
+How Ines' Sudoku Garden looks and behaves. Follow this for every screen and component.
+
+- Design system (tokens, components, sticker assets): https://claude.ai/artifact/Sp2mrCHjjJReEY8buskyrT
+- Screens (canvas, page "Version 1"): https://claude.ai/artifact/AfCDZhW3jgeKykDuDi9Yhn
+
+The design system artifact is the source of truth. If this file and the artifact disagree, the artifact wins; update this file to match.
+
+## Feel
+
+A cozy garden on a phone: cream background, leaf green, pastel flowers, smiling drawings. One bolder touch from sticker books: anything pressable has a 2px dark outline and a solid offset shadow, and moves into that shadow when pressed.
+
+## Tokens
+
+Use these as CSS custom properties (and Tailwind theme values). Never hard-code a colour or size that has a token.
+
+### Colour
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `surface` | `#FBF5E6` | Page background, bottom sheets |
+| `surface-raised` | `#FFFFFF` | Cards, cells, keys, secondary buttons, chips |
+| `surface-locked` | `#F4EEDF` | Locked or unearned things |
+| `ink` | `#2E3A28` | Text, outlines, hard shadows, given digits |
+| `ink-muted` | `#5E6B55` | Secondary text on `surface`/`surface-raised` |
+| `ink-soft` | `#4B5843` | Small text on pastels, key sublabels |
+| `ink-locked` | `#6E6253` | Text on `surface-locked` |
+| `line` | `#EADFC4` | Card and chip borders, empty progress track |
+| `line-locked` | `#C9B48F` | Dashed border of locked cards |
+| `board-gap` | `#E6DCC3` | 1px gaps between cells |
+| `board-frame` | `#9CC47C` | Board frame and gaps between 3x3 boxes |
+| `leaf` | `#3F7A3C` | Primary actions |
+| `leaf-deep` | `#2E5E2B` | Link hover, Collected pill text |
+| `leaf-light` | `#7DB36A` | Progress fills, leaves |
+| `leaf-pale` | `#DCEBC9` | Seedling card, Collected pill |
+| `on-leaf` | `#FFFFFF` | Text on `leaf` |
+| `cell-peer` | `#F1F6E8` | Row, column and box of the selected cell |
+| `cell-match` | `#CFE3B4` | Cells with the selected digit |
+| `cell-selected` | `#F9CFDB` | Selected cell |
+| `digit-player` | `#B23A5E` | Digits the player entered |
+| `digit-wrong` | `#C2410C` | Wrong digits |
+| `petal` / `petal-pale` | `#E07A93` / `#F9D3DC` | Pink flowers / Bud card, Erase key, New badge |
+| `sun` / `sun-pale` | `#F4C35B` / `#FCE3A6` | Sun, flower centres / Sprout card, Hint, Stickers button |
+| `lilac` / `lilac-pale` | `#9C8FE0` / `#DCD6F5` | Lilac flowers / Bloom card, Undo |
+| `sky` / `sky-pale` | `#6FB3D9` / `#CFE6F3` | Notes on / Notes off |
+| `marigold` | `#F2A65A` | Orange flowers, sticker progress fill |
+| `coral` / `coral-soft` | `#EB6F5C` / `#F28B7A` | Sticker art / the one destructive button |
+| `soil`, `clay`, `grass` | `#C9A77A`, `#D98B5F`, `#B5D396` | Illustration only |
+| `scrim` | `rgba(46, 58, 40, 0.5)` | Behind bottom sheets |
+
+Full-strength flower colours (`petal`, `sun`, `lilac`, `sky`, `marigold`, `coral`) are for drawings only, never behind small text.
+
+### Type
+
+Fredoka (display) and Nunito (body), both from Google Fonts (`next/font/google`). Fredoka 500/600, Nunito 500/700/800. Nunito is always 700 or 800.
+
+| Style | Font | Size / line height | Weight | Use |
+| --- | --- | --- | --- | --- |
+| `display` | Fredoka | 36 / 1.05, -0.5px | 600 | Home title only |
+| `headline` | Fredoka | 30 / 1.1 | 600 | Celebration titles |
+| `title` | Fredoka | 28 / 1.1 | 600 | Screen and sheet titles |
+| `section` | Fredoka | 20 / 1.2 | 600 | Card titles, section headings |
+| `button-lg` | Fredoka | 19 / 1.2 | 600 | Primary buttons |
+| `button` | Fredoka | 18 / 1.2 | 600 | Secondary buttons |
+| `label` | Fredoka | 15 / 1.2 | 600 | Sticker names, compact buttons |
+| `digit-cell` | Fredoka | 22 / 1 | 600 given, 500 player | Board digits |
+| `digit-key` | Fredoka | 24 / 1 | 600 | Number pad |
+| `body` | Nunito | 16 / 1.45 | 700 | Descriptions, dialog text |
+| `meta` | Nunito | 14 / 1.35 | 700 (800 for link-like counts) | Timers, counts, subtitles, chips |
+| `tool` | Nunito | 15 / 1.2 | 800 | Undo, Notes, Hint |
+| `eyebrow` | Nunito | 13 / 1.2, 0.6px, uppercase | 800 | Label above a title |
+| `micro` | Nunito | 11 / 1.2 | 800 | Key sublabels, New badge |
+
+### Spacing, radius, shadow
+
+- Spacing: 2, 4, 8, 10, 14, 16, 20px. Screen padding: 54px top, 34px bottom, 20px sides (Home, result screens) or 16px sides (game, lists).
+- Radius: 12 (board boxes), 16 (keys, tools), 20 (board frame, sticker cards), 22 (action and difficulty cards), 28 (big cards, sheet tops), 999 (buttons, chips, bars).
+- Border: always 2px.
+- Shadows (pressable only): `press-sm` 2px 2px 0 `ink`, `press-md` 3px 3px 0 `ink`, `press-lg` 4px 4px 0 `ink`.
+- Opacity: 0.45 for a finished number key; 0.4 plus `grayscale(1)` for unearned stickers and locked art.
+
+## Rules
+
+- **Pressable** (buttons, keys, tools, action and difficulty cards, icon buttons): 2px `ink` border and a press shadow (`press-lg` for big actions, `press-md` for the rest). On press, translate by the shadow offset and remove the shadow. A toggled-on tool (Notes) stays pressed in.
+- **Not pressable** (content cards, chips, board cells): no shadow; cards use a 2px `line` border.
+- **Locked**: `surface-locked`, dashed `line-locked` border, no shadow, faded art, and text saying how to unlock it.
+- One primary (`leaf`) button per screen. The destructive `coral-soft` button is never primary; in a confirmation the safe choice is primary and sits on top.
+- Each sibling choice gets its own pastel (difficulties, tools).
+- Phone first, designed at 390 x 844. Tap targets at least 44 x 44px. Inputs at least 16px.
+- Focus: 3px `ink` outline, 3px offset.
+- Real `<button>` and `<a>` elements; icon-only controls get `aria-label`; board cells get labels like "Row 5, column 5, 7".
+- Motion is only the press translate; drop it under `prefers-reduced-motion`.
+- Keep text at 4.5:1. Text on `leaf` is `on-leaf`, never `leaf-pale`. The New badge is on `petal-pale`, never `petal`.
+
+## Writing
+
+- Talk to Ines directly and warmly. Sentence case everywhere; uppercase only for `eyebrow`.
+- Garden words for game ideas: plant a puzzle, a flower blooms, difficulties Seedling (easy), Sprout (medium), Bud (hard), Bloom (expert).
+- Buttons say what happens: "Continue puzzle", "Keep playing", "Yes, start fresh".
+- Warnings name what is lost; locked things say how to unlock them.
+- No emoji. Join short facts with a middle dot: "Sprout · 04:12 · 38 left".
+
+## Icons and illustration
+
+- UI icons: inline stroke SVG, 24px viewBox, 2.2 to 2.6px stroke, round caps and joins, `currentColor`.
+- Illustrations: flat shapes with `ink` outlines in the flower colours; faces are two dots and a small smile.
+- Stickers: the 12 SVGs in the design system's Stickers group. Unearned ones are shown faded, never as a question mark.
+
+## Components
+
+Built in the design system with live previews: Button, IconButton, ActionCard, DifficultyCard, SudokuBoard, NumberPad, ToolButton, GameStatus, Sticker, StickerCard, BottomSheet, Chip. Read each component's guidelines there before building it.
+
+## Screens and flow (Version 1)
+
+1. **Home, no puzzle in progress**: garden card, "Start a new game" action card, sticker strip. Start goes straight to difficulty.
+2. **Home, puzzle in progress**: garden card, "Continue puzzle" action card, "Start a new game" secondary button, sticker strip.
+3. **Start a new game?**: bottom sheet over Home, only when a puzzle is in progress. "Keep playing" (primary) or "Yes, start fresh" (destructive).
+4. **What will you plant?**: Seedling, Sprout, Bud, Bloom. Bloom is locked until the player wins a Bud game.
+5. **Playing**: header (back, difficulty and timer, Stickers shortcut), status row (leaves, growth bar, squares left), board, Undo/Notes/Hint, number pad. Three mistakes allowed, shown as leaves.
+6. **Puzzle solved**: flower in a pot, "New sticker" card when one was earned, stat chips, "Plant it in my garden" and "Play another".
+7. **Sticker book**: progress, three-column grid of all 12 stickers (unearned faded), and a detail sheet on tap with how it was earned or how to earn it.
+
+The garden growth idea is parked; Home only shows a static garden card for now.

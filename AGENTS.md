@@ -19,3 +19,4 @@ A mobile-first, cute cartoon-styled Sudoku game. Built with Next.js and [UI SDK]
 - Write the least code that does the job. Prefer deleting code over adding it, and no abstractions before they're needed.
 - Comments only where a developer would otherwise make a mistake. Never comment what the code already says.
 - Design for phones first: touch targets of at least 44px, text inputs at 16px or more, respect safe-area insets.
+- Read [DESIGN.md](DESIGN.md) before any UI work and use its tokens; never hard-code a colour or size that has a token.
