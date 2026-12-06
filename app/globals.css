@@ -1,6 +1,4 @@
-@layer ui-sdk;
 @import "tailwindcss";
-@import "@ui-sdk/core/web.css" layer(components);
 
 @theme inline {
   --font-display: var(--font-fredoka), Nunito, system-ui, sans-serif;
@@ -85,6 +83,39 @@
   --shadow-press-sm: 2px 2px 0 var(--color-ink);
   --shadow-press-md: 3px 3px 0 var(--color-ink);
   --shadow-press-lg: 4px 4px 0 var(--color-ink);
+}
+
+@utility press-md {
+  border: 2px solid var(--color-ink);
+  box-shadow: var(--shadow-press-md);
+  &:active {
+    translate: 3px 3px;
+    box-shadow: none;
+  }
+}
+
+@utility press-lg {
+  border: 2px solid var(--color-ink);
+  box-shadow: var(--shadow-press-lg);
+  &:active {
+    translate: 4px 4px;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    translate: none !important;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+:root {
+  color-scheme: light;
 }
 
 body {
