@@ -148,4 +148,14 @@ body {
   font-family: var(--font-body);
   font-weight: 700;
   -webkit-tap-highlight-color: transparent;
+  /* Stops long presses on the board from selecting digits or opening the iOS callout. */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Stops iPhone Safari zooming when a key is tapped twice quickly. */
+button,
+a {
+  touch-action: manipulation;
 }
