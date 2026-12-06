@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fredoka, Nunito } from "next/font/google";
 import "./globals.css";
+import TouchActive from "./touch-active";
 
 const fredoka = Fredoka({ subsets: ["latin"], variable: "--font-fredoka" });
 const nunito = Nunito({ subsets: ["latin"], variable: "--font-nunito" });
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${fredoka.variable} ${nunito.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
+        <TouchActive />
         {children}
       </body>
     </html>

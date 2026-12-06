@@ -44,6 +44,9 @@
   --color-grass: #b5d396;
   --color-scrim: rgb(46 58 40 / 0.5);
 
+  --text-hero: 56px;
+  --text-hero--line-height: 0.95;
+  --text-hero--letter-spacing: -1px;
   --text-display: 36px;
   --text-display--line-height: 1.05;
   --text-display--letter-spacing: -0.5px;
@@ -89,7 +92,16 @@
 @utility press-md {
   border: 2px solid var(--color-ink);
   box-shadow: var(--shadow-press-md);
-  &:active {
+  cursor: pointer;
+  transition: translate 80ms, box-shadow 80ms;
+  @media (hover: hover) {
+    &:not([data-pressed]):hover {
+      translate: -1px -1px;
+      box-shadow: 4px 4px 0 var(--color-ink);
+    }
+  }
+  &:active,
+  &:not([data-pressed]):active:hover {
     translate: 3px 3px;
     box-shadow: none;
   }
@@ -98,7 +110,16 @@
 @utility press-lg {
   border: 2px solid var(--color-ink);
   box-shadow: var(--shadow-press-lg);
-  &:active {
+  cursor: pointer;
+  transition: translate 80ms, box-shadow 80ms;
+  @media (hover: hover) {
+    &:hover {
+      translate: -1px -1px;
+      box-shadow: 5px 5px 0 var(--color-ink);
+    }
+  }
+  &:active,
+  &:active:hover {
     translate: 4px 4px;
     box-shadow: none;
   }
@@ -110,9 +131,11 @@
   }
 }
 
-:focus-visible {
-  outline: 3px solid var(--color-ink);
-  outline-offset: 3px;
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
 }
 
 :root {

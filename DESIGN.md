@@ -58,6 +58,7 @@ Fredoka (display) and Nunito (body), both from Google Fonts (`next/font/google`)
 
 | Style | Font | Size / line height | Weight | Use |
 | --- | --- | --- | --- | --- |
+| `hero` | Fredoka | 56 / 0.95, -1px | 600 | Title screen name only |
 | `display` | Fredoka | 36 / 1.05, -0.5px | 600 | Home title only |
 | `headline` | Fredoka | 30 / 1.1 | 600 | Celebration titles |
 | `title` | Fredoka | 28 / 1.1 | 600 | Screen and sheet titles |
@@ -83,15 +84,15 @@ Fredoka (display) and Nunito (body), both from Google Fonts (`next/font/google`)
 
 ## Rules
 
-- **Pressable** (buttons, keys, tools, action and difficulty cards, icon buttons): 2px `ink` border and a press shadow (`press-lg` for big actions, `press-md` for the rest). On press, translate by the shadow offset and remove the shadow. A toggled-on tool (Notes) stays pressed in.
+- **Pressable** (buttons, keys, tools, action and difficulty cards, icon buttons): 2px `ink` border and a press shadow (`press-lg` for big actions, `press-md` for the rest). On press, translate by the shadow offset and remove the shadow. On devices with a mouse, hover lifts the element 1px up and left and grows the shadow by 1px. A toggled-on tool (Notes) stays pressed in and does not lift. Board cells, which have no shadow, darken slightly on hover and press. Use the `press-md` and `press-lg` utilities in `globals.css` rather than writing these states by hand.
 - **Not pressable** (content cards, chips, board cells): no shadow; cards use a 2px `line` border.
 - **Locked**: `surface-locked`, dashed `line-locked` border, no shadow, faded art, and text saying how to unlock it.
 - One primary (`leaf`) button per screen. The destructive `coral-soft` button is never primary; in a confirmation the safe choice is primary and sits on top.
 - Each sibling choice gets its own pastel (difficulties, tools).
 - Phone first, designed at 390 x 844. Tap targets at least 44 x 44px. Inputs at least 16px.
-- Focus: 3px `ink` outline, 3px offset.
+- Focus: 3px `ink` outline, 3px offset (keyboard focus only). Board cells use a 3px inset `ink` ring instead, since their box clips outlines.
 - Real `<button>` and `<a>` elements; icon-only controls get `aria-label`; board cells get labels like "Row 5, column 5, 7".
-- Motion is only the press translate; drop it under `prefers-reduced-motion`.
+- Motion is only the press and hover translate; drop it under `prefers-reduced-motion`.
 - Keep text at 4.5:1. Text on `leaf` is `on-leaf`, never `leaf-pale`. The New badge is on `petal-pale`, never `petal`.
 
 ## Writing
@@ -114,6 +115,7 @@ Built in the design system with live previews: Button, IconButton, ActionCard, D
 
 ## Screens and flow (Version 1)
 
+0. **Title screen** (`/`): the name, the sun, a row of flowers and one Start button. Any key also starts on desktop, where "or press any key" shows. Home lives at `/garden`.
 1. **Home, no puzzle in progress**: garden card, "Start a new game" action card, sticker strip. Start goes straight to difficulty.
 2. **Home, puzzle in progress**: garden card, "Continue puzzle" action card, "Start a new game" secondary button, sticker strip.
 3. **Start a new game?**: bottom sheet over Home, only when a puzzle is in progress. "Keep playing" (primary) or "Yes, start fresh" (destructive).

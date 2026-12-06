@@ -77,7 +77,7 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
   return (
     <main className="mx-auto flex w-full max-w-[430px] flex-1 flex-col gap-3.5 px-4 pt-4 pb-4">
       <header className="flex items-center gap-3">
-        <Link href="/" aria-label="Back to garden" className="press-md grid size-11 place-items-center rounded-full bg-surface-raised text-ink">
+        <Link href="/garden" aria-label="Back to garden" className="press-md grid size-11 place-items-center rounded-full bg-surface-raised text-ink">
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
             <path d="M15 5 L8 12 L15 19" />
           </svg>
@@ -124,7 +124,7 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
                   aria-label={`Row ${Math.floor(i / 9) + 1}, column ${(i % 9) + 1}, ${v || "empty"}`}
                   aria-pressed={i === selected}
                   onClick={() => setSelected(i)}
-                  className={`aspect-square font-display text-digit-cell ${cellClass(i)}`}
+                  className={`aspect-square cursor-pointer font-display text-digit-cell hover:brightness-95 active:brightness-90 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ink focus-visible:ring-inset ${cellClass(i)}`}
                 >
                   {v ? (
                     v
@@ -154,7 +154,7 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
             >
               Try a new puzzle
             </button>
-            <Link href="/" className="press-md grid min-h-13 place-items-center rounded-full bg-surface-raised font-display text-button font-semibold">
+            <Link href="/garden" className="press-md grid min-h-13 place-items-center rounded-full bg-surface-raised font-display text-button font-semibold">
               Back to my garden
             </Link>
           </div>

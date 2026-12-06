@@ -31,7 +31,7 @@ export default function Solved() {
         </span>
       </div>
       <div className="mt-auto flex w-full flex-col gap-3.5">
-        <Link href="/" className="press-lg grid min-h-14 place-items-center rounded-full bg-leaf font-display text-button-lg font-semibold text-on-leaf">
+        <Link href="/garden" className="press-lg grid min-h-14 place-items-center rounded-full bg-leaf font-display text-button-lg font-semibold text-on-leaf">
           Plant it in my garden
         </Link>
         <Link href="/new" className="press-md grid min-h-13 place-items-center rounded-full bg-surface-raised font-display text-button font-semibold text-ink">

@@ -18,7 +18,7 @@ export default function Picker() {
   return (
     <main className="mx-auto flex w-full max-w-[430px] flex-1 flex-col gap-4.5 px-5 pt-4 pb-8">
       <header className="flex items-center gap-3.5">
-        <Link href="/" aria-label="Back to garden" className="press-md grid size-11 shrink-0 place-items-center rounded-full bg-surface-raised text-ink">
+        <Link href="/garden" aria-label="Back to garden" className="press-md grid size-11 shrink-0 place-items-center rounded-full bg-surface-raised text-ink">
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
             <path d="M15 5 L8 12 L15 19" />
           </svg>
