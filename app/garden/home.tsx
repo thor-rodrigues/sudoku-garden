@@ -44,7 +44,7 @@ export default function Home() {
 
   return (
     <main className="relative mx-auto flex w-full max-w-[430px] flex-1 flex-col gap-5 overflow-hidden px-5 pt-17 pb-8">
-      <img src="/art/sun.svg" alt="" className="absolute -top-7 -right-6 size-30" />
+      <img src="/art/sun.webp" alt="" className="absolute -top-7 -right-6 size-30" />
       <SoundToggle className="absolute top-3 left-5" />
 
       <header className="flex flex-col gap-0.5">
@@ -68,7 +68,7 @@ export default function Home() {
             <p className="px-4 pt-6 text-meta text-ink-muted">Your first flower blooms when you solve a puzzle.</p>
           )}
           {spots.slice(0, count).map(([x, y]) => (
-            <img key={x} src="/art/flower.svg" alt="" className="absolute w-12" style={{ left: `calc(${x}% - 24px)`, top: y - 24 }} />
+            <img key={x} src="/art/flower.webp" alt="" className="absolute w-12" style={{ left: `calc(${x}% - 24px)`, top: y - 24 }} />
           ))}
           <img src="/art/grass.svg" alt="" className="absolute inset-x-0 bottom-0 h-10.5 w-full" />
         </div>

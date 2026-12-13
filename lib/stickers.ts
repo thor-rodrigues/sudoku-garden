@@ -28,6 +28,8 @@ function currentStreak(days: Record<string, number>, now: Date) {
   return streak(days, days[dayKey(now)] ? now : yesterday);
 }
 
+const totalWins = (p: Progress) => difficulties.reduce((n, d) => n + p.wins[d], 0);
+
 type Sticker = {
   id: string;
   name: string;
@@ -79,6 +81,13 @@ export const stickers: Sticker[] = [
   { id: "early-bird", name: "Early bird", how: "Solve a puzzle between 4 and 8 am", earns: (_, w) => w.at.getHours() >= 4 && w.at.getHours() < 8 },
   { id: "night-owl", name: "Night owl", how: "Solve a puzzle after midnight", earns: (_, w) => w.at.getHours() < 4 },
   { id: "lucky-clover", name: "Lucky clover", how: "Solve a puzzle without using notes", earns: (_, w) => !w.usedNotes },
+  {
+    id: "happy-cow",
+    name: "Happy cow",
+    how: "Solve 10 puzzles",
+    earns: (p) => totalWins(p) >= 10,
+    progress: (p) => `${totalWins(p)} of 10 puzzles`,
+  },
 ];
 
 export function applyWin(before: Progress, win: Win) {

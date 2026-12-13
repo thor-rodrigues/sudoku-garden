@@ -56,3 +56,9 @@ test("time, level and clock stickers", () => {
   for (const difficulty of ["seedling", "sprout", "bud"] as const) p = applyWin(p, win({ difficulty })).progress;
   expect(applyWin(p, win({ difficulty: "bloom" })).earned).toContain("rainbow");
 });
+
+test("the tenth win across levels earns the happy cow", () => {
+  const p = { ...emptyProgress, wins: { seedling: 5, sprout: 3, bud: 1, bloom: 0 } };
+  expect(applyWin(p, win({ difficulty: "sprout", at: at(10, 3) })).earned).toContain("happy-cow");
+  expect(applyWin({ ...p, wins: { ...p.wins, bud: 0 } }, win()).earned).not.toContain("happy-cow");
+});

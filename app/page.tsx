@@ -9,7 +9,7 @@ export default function Title() {
     <main className="relative mx-auto flex w-full max-w-[430px] flex-1 flex-col items-center overflow-hidden px-6">
       <StartOnAnyKey href="/garden" />
       <SoundToggle className="absolute top-3 left-5" />
-      <img src="/art/sun.svg" alt="" className="absolute -top-6 -right-6 size-36" />
+      <img src="/art/sun.webp" alt="" className="absolute -top-6 -right-6 size-36" />
 
       <div className="flex flex-1 items-center">
         <h1 className="text-center font-display text-hero font-semibold">
@@ -29,7 +29,7 @@ export default function Title() {
 
       <div aria-hidden="true" className="relative -mx-6 h-40 w-[calc(100%+3rem)]">
         {flowers.map((x, i) => (
-          <img key={x} src="/art/flower.svg" alt="" className="absolute w-12" style={{ left: `calc(${x}% - 24px)`, top: i % 2 ? 8 : 28 }} />
+          <img key={x} src="/art/flower.webp" alt="" className="absolute w-12" style={{ left: `calc(${x}% - 24px)`, top: i % 2 ? 8 : 28 }} />
         ))}
         <img src="/art/grass.svg" alt="" className="absolute inset-x-0 bottom-0 h-14 w-full" />
       </div>

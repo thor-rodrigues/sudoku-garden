@@ -113,7 +113,7 @@ Fredoka (display) and Nunito (body), both from Google Fonts (`next/font/google`)
 
 - UI icons: inline stroke SVG, 24px viewBox, 2.2 to 2.6px stroke, round caps and joins, `currentColor`.
 - Illustrations: flat shapes with `ink` outlines in the flower colours; faces are two dots and a small smile.
-- Stickers: the 12 SVGs in the design system's Stickers group. Unearned ones are shown faded, never as a question mark.
+- Stickers: 13, in `public/stickers`. The owner draws them; their drawings are WebP, the rest are placeholder SVGs from the design system. Unearned ones are shown faded, never as a question mark.
 
 ## Components
 
@@ -128,6 +128,6 @@ Built in the design system with live previews: Button, IconButton, ActionCard, D
 4. **What will you plant?**: Seedling, Sprout, Bud, Bloom. Bloom is locked until the player wins a Bud game.
 5. **Playing**: header (back, difficulty and timer, Stickers shortcut), status row (leaves, growth bar, squares left), board, Undo/Notes/Hint, number pad. Three mistakes allowed, shown as leaves.
 6. **Puzzle solved**: flower in a pot, "New sticker" card when one was earned, stat chips, "Plant it in my garden" and "Play another".
-7. **Sticker book**: progress, three-column grid of all 12 stickers (unearned faded), and a detail sheet on tap with how it was earned or how to earn it.
+7. **Sticker book**: progress, three-column grid of all 13 stickers (unearned faded), and a detail sheet on tap with how it was earned or how to earn it.
 
 The garden growth idea is parked; Home only shows a static garden card for now.
