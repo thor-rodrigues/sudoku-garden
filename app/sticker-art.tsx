@@ -1,4 +1,4 @@
-const drawn = new Set(["first-sprout", "happy-cow"]);
+const drawn = new Set(["with-love", "first-sprout", "busy-bee", "slow-and-steady", "happy-cow", "bunny-hop", "cozy-cat"]);
 
 export default function StickerArt({ id, earned, size, tilt = 0 }: { id: string; earned: boolean; size: number; tilt?: number }) {
   return (

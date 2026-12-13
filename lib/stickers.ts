@@ -39,6 +39,7 @@ type Sticker = {
 };
 
 export const stickers: Sticker[] = [
+  { id: "with-love", name: "With love", how: "Solve your first puzzle", earns: () => true },
   { id: "first-sprout", name: "First sprout", how: "Solve your first puzzle", earns: () => true },
   {
     id: "busy-bee",
@@ -48,7 +49,7 @@ export const stickers: Sticker[] = [
     progress: (p, now) => `${p.days[dayKey(now)] ?? 0} of 3 today`,
   },
   { id: "ladybug-luck", name: "Ladybug luck", how: "Solve a puzzle without a mistake", earns: (_, w) => w.mistakes === 0 },
-  { id: "slow-and-steady", name: "Slow and steady", how: "Keep going past 30 minutes", earns: (_, w) => w.seconds >= 30 * 60 },
+  { id: "slow-and-steady", name: "Tea break", how: "Keep going past 30 minutes", earns: (_, w) => w.seconds >= 30 * 60 },
   { id: "free-flutter", name: "Free flutter", how: "Solve a puzzle without hints", earns: (_, w) => w.hints === 0 },
   {
     id: "daily-watering",
@@ -88,6 +89,8 @@ export const stickers: Sticker[] = [
     earns: (p) => totalWins(p) >= 10,
     progress: (p) => `${totalWins(p)} of 10 puzzles`,
   },
+  { id: "bunny-hop", name: "Bunny hop", how: "Solve a puzzle in under 5 minutes", earns: (_, w) => w.seconds < 5 * 60 },
+  { id: "cozy-cat", name: "Cozy cat", how: "Solve a puzzle on a weekend", earns: (_, w) => w.at.getDay() % 6 === 0 },
 ];
 
 export function applyWin(before: Progress, win: Win) {

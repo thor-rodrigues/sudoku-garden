@@ -100,16 +100,7 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
       <div className="flex items-center gap-2.5">
         <div role="img" aria-label={`${MAX_MISTAKES - game.mistakes} of ${MAX_MISTAKES} leaves left`} className="flex gap-0.5">
           {Array.from({ length: MAX_MISTAKES }, (_, i) => (
-            <svg key={i} aria-hidden="true" width="22" height="22" viewBox="0 0 24 24">
-              <path
-                d="M5 19 C5 9 11 4 20 4 C20 13 15 19 5 19z"
-                className={i < MAX_MISTAKES - game.mistakes ? "fill-leaf-light" : "fill-board-gap"}
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinejoin="round"
-              />
-              <path d="M5 19 L13 11" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-            </svg>
+            <img key={i} src="/art/leaf.webp" alt="" className={`h-6 w-auto ${i < MAX_MISTAKES - game.mistakes ? "" : "opacity-40 grayscale"}`} />
           ))}
         </div>
         <Progress value={filled} max={81} aria-label="Flower growth" className="flex-1">
