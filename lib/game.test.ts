@@ -1,6 +1,5 @@
 import { expect, test } from "bun:test";
-import { erase, hasNote, hint, isOver, isSolved, isWrong, newGame, place, remaining, squaresLeft, toggleNote, undo, type Game } from "./game";
-import { peers } from "./sudoku";
+import { erase, isOver, isSolved, isWrong, newGame, place, remaining, squaresLeft, undo, type Game } from "./game";
 
 const game = newGame("seedling");
 const empty = game.puzzle.indexOf(0);
@@ -26,17 +25,6 @@ test("a wrong digit stays and costs a mistake", () => {
 test("given cells cannot change", () => {
   expect(place(game, given, wrong)).toBe(game);
   expect(erase(game, given)).toBe(game);
-  expect(toggleNote(game, given, 1)).toBe(game);
-});
-
-test("notes toggle, and a correct digit clears that note from its peers", () => {
-  const peer = peers[empty].find((p) => !game.puzzle[p])!;
-  let g = toggleNote(game, peer, right);
-  expect(hasNote(g, peer, right)).toBe(true);
-  expect(g.usedNotes).toBe(true);
-  g = place(g, empty, right);
-  expect(hasNote(g, peer, right)).toBe(false);
-  expect(hasNote(toggleNote(toggleNote(game, peer, 4), peer, 4), peer, 4)).toBe(false);
 });
 
 test("erase clears the cell, undo steps back but keeps mistakes", () => {
@@ -46,12 +34,6 @@ test("erase clears the cell, undo steps back but keeps mistakes", () => {
   expect(back.values[empty]).toBe(0);
   expect(back.mistakes).toBe(1);
   expect(undo(game)).toBe(game);
-});
-
-test("hint fills the right digit and counts the hint", () => {
-  const g = hint(place(game, empty, wrong), empty);
-  expect(g.values[empty]).toBe(right);
-  expect(g.hints).toBe(1);
 });
 
 test("three mistakes end the game", () => {

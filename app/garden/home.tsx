@@ -45,11 +45,11 @@ export default function Home() {
   const collected = stickers.filter((s) => progress.stickers[s.id]).length;
 
   return (
-    <main className="relative mx-auto flex w-full max-w-[430px] flex-1 flex-col gap-5 overflow-hidden px-5 pt-17 pb-8">
+    <main className="relative mx-auto flex w-full max-w-[430px] flex-1 flex-col gap-5 overflow-hidden px-5 pt-17 pb-8 lg:grid lg:max-w-[1000px] lg:grid-cols-2 lg:content-center lg:gap-x-8 lg:gap-y-6 lg:px-8">
       <img src="/art/sun.webp" alt="" className="absolute top-2 right-4 size-26" />
       <SoundToggle className="absolute top-3 left-5" />
 
-      <header className="flex flex-col gap-0.5">
+      <header className="flex flex-col gap-0.5 lg:col-span-2">
         <p className="text-body text-ink-muted">{greeting()}, Ines</p>
         <h1 className="font-display text-display font-semibold">
           Your Sudoku
@@ -58,19 +58,19 @@ export default function Home() {
         </h1>
       </header>
 
-      <section aria-label="Your garden" className="overflow-hidden rounded-panel border-2 border-line bg-surface-raised">
+      <section aria-label="Your garden" className="overflow-hidden lg:col-span-2 rounded-panel border-2 border-line bg-surface-raised">
         <div className="flex items-baseline justify-between px-4 pt-4">
           <h2 className="font-display text-section font-semibold">Your garden</h2>
           <span className="text-meta text-ink-muted">
             {count} {count === 1 ? "flower" : "flowers"}
           </span>
         </div>
-        <div className="relative h-37.5">
+        <div className="relative h-37.5 lg:h-56">
           {count === 0 && (
             <p className="px-4 pt-6 text-meta text-ink-muted">Your first flower blooms when you solve a puzzle.</p>
           )}
           {spots.slice(0, count).map(([x, y], i) => (
-            <img key={x} src={`/art/${blooms[i % blooms.length]}.webp`} alt="" className="absolute w-12" style={{ left: `calc(${x}% - 24px)`, top: y - 24 }} />
+            <img key={x} src={`/art/${blooms[i % blooms.length]}.webp`} alt="" className="absolute w-12 -translate-x-1/2 -translate-y-1/2 lg:w-16" style={{ left: `${x}%`, top: `${(y / 150) * 100}%` }} />
           ))}
           <img src="/art/grass.svg" alt="" className="absolute inset-x-0 bottom-0 h-10.5 w-full" />
         </div>
@@ -92,8 +92,8 @@ export default function Home() {
               Start a new game
             </AlertDialogTrigger>
             <AlertDialogBackdrop className="fixed inset-0 bg-scrim" />
-            <AlertDialogContent className="fixed inset-x-0 top-auto bottom-0 m-0 flex w-full max-w-none flex-col items-center gap-3.5 rounded-t-panel border-t-2 border-ink bg-surface px-5 pt-3.5 pb-[max(34px,env(safe-area-inset-bottom))] text-center text-ink">
-              <span aria-hidden="true" className="h-1.25 w-11 rounded-full bg-line-locked" />
+            <AlertDialogContent className="fixed inset-x-0 top-auto bottom-0 m-0 flex w-full max-w-none flex-col items-center gap-3.5 rounded-t-panel border-t-2 border-ink bg-surface px-5 pt-3.5 pb-[max(34px,env(safe-area-inset-bottom))] text-center text-ink lg:inset-auto lg:top-1/2 lg:left-1/2 lg:max-w-md lg:-translate-1/2 lg:rounded-panel lg:border-2 lg:p-6">
+              <span aria-hidden="true" className="h-1.25 w-11 rounded-full bg-line-locked lg:hidden" />
               <AlertDialogTitle className="font-display text-title font-semibold">Start a new game?</AlertDialogTitle>
               <AlertDialogDescription className="text-body text-ink-soft">
                 Your {difficultyNames[saved.game.difficulty]} puzzle ({clock(saved.seconds)}, {squaresLeft(saved.game)} squares left) will be lost, and its
@@ -129,7 +129,7 @@ export default function Home() {
         </Link>
       )}
 
-      <Link href="/stickers" className="mt-auto flex flex-col gap-2.5 rounded-panel border-2 border-line bg-surface-raised px-4 py-3.5 text-ink hover:border-line-locked">
+      <Link href="/stickers" className="mt-auto flex lg:mt-0 flex-col gap-2.5 rounded-panel border-2 border-line bg-surface-raised px-4 py-3.5 text-ink hover:border-line-locked">
         <span className="flex items-baseline justify-between">
           <span className="font-display text-section font-semibold">My stickers</span>
           <span className="text-meta font-extrabold text-leaf">

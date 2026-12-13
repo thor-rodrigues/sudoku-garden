@@ -42,9 +42,8 @@ Use these as CSS custom properties (and Tailwind theme values). Never hard-code 
 | `digit-player` | `#2E5E2B` | Digits the player entered (deep green, never a red) |
 | `digit-wrong` | `#B42318` | Wrong digits, always on `cell-wrong`; a selected wrong cell adds a 2px inset `ink` ring |
 | `petal` / `petal-pale` | `#E07A93` / `#F9D3DC` | Pink flowers / Bud card, Erase key, New badge |
-| `sun` / `sun-pale` | `#F4C35B` / `#FCE3A6` | Sun, flower centres / Sprout card, Hint, Stickers button |
+| `sun` / `sun-pale` | `#F4C35B` / `#FCE3A6` | Sun, flower centres / Sprout card, Stickers button |
 | `lilac` / `lilac-pale` | `#9C8FE0` / `#DCD6F5` | Lilac flowers / Bloom card, Undo |
-| `sky` / `sky-pale` | `#6FB3D9` / `#CFE6F3` | Notes on / Notes off |
 | `marigold` | `#F2A65A` | Orange flowers, sticker progress fill |
 | `coral` / `coral-soft` | `#EB6F5C` / `#F28B7A` | Sticker art / the one destructive button |
 | `soil`, `clay`, `grass` | `#C9A77A`, `#D98B5F`, `#B5D396` | Illustration only |
@@ -70,7 +69,7 @@ Fredoka (display) and Nunito (body), both from Google Fonts (`next/font/google`)
 | `digit-key` | Fredoka | 24 / 1 | 600 | Number pad |
 | `body` | Nunito | 16 / 1.45 | 700 | Descriptions, dialog text |
 | `meta` | Nunito | 14 / 1.35 | 700 (800 for link-like counts) | Timers, counts, subtitles, chips |
-| `tool` | Nunito | 15 / 1.2 | 800 | Undo, Notes, Hint |
+| `tool` | Nunito | 15 / 1.2 | 800 | Give up, Undo |
 | `eyebrow` | Nunito | 13 / 1.2, 0.6px, uppercase | 800 | Label above a title |
 | `micro` | Nunito | 11 / 1.2 | 800 | Key sublabels, New badge |
 
@@ -84,12 +83,13 @@ Fredoka (display) and Nunito (body), both from Google Fonts (`next/font/google`)
 
 ## Rules
 
-- **Pressable** (buttons, keys, tools, action and difficulty cards, icon buttons): 2px `ink` border and a press shadow (`press-lg` for big actions, `press-md` for the rest). On press, translate by the shadow offset and remove the shadow. On devices with a mouse, hover lifts the element 1px up and left and grows the shadow by 1px. A toggled-on tool (Notes) stays pressed in and does not lift. Board cells, which have no shadow, darken slightly on hover and press. Use the `press-md` and `press-lg` utilities in `globals.css` rather than writing these states by hand.
+- **Pressable** (buttons, keys, tools, action and difficulty cards, icon buttons): 2px `ink` border and a press shadow (`press-lg` for big actions, `press-md` for the rest). On press, translate by the shadow offset and remove the shadow. On devices with a mouse, hover lifts the element 1px up and left and grows the shadow by 1px. Board cells, which have no shadow, darken slightly on hover and press. Use the `press-md` and `press-lg` utilities in `globals.css` rather than writing these states by hand.
 - **Not pressable** (content cards, chips, board cells): no shadow; cards use a 2px `line` border.
 - **Locked**: `surface-locked`, dashed `line-locked` border, no shadow, faded art, and text saying how to unlock it.
 - One primary (`leaf`) button per screen. The destructive `coral-soft` button is never primary; in a confirmation the safe choice is primary and sits on top.
 - Each sibling choice gets its own pastel (difficulties, tools).
 - Phone first, designed at 390 x 844. Tap targets at least 44 x 44px. Inputs at least 16px.
+- Desktop from 1024px (`lg:`): Title spans the window with more flowers; Home puts the garden full width with actions and stickers side by side; difficulty cards in a 2 x 2 grid; Puzzle solved puts the flower beside the results; the sticker book shows 7 columns; bottom sheets become centred cards.
 - Focus: 3px `ink` outline, 3px offset (keyboard focus only). Board cells use a 3px inset `ink` ring instead, since their box clips outlines.
 - Real `<button>` and `<a>` elements; icon-only controls get `aria-label`; board cells get labels like "Row 5, column 5, 7".
 - Motion is only the press and hover translate; drop it under `prefers-reduced-motion`.
@@ -113,7 +113,7 @@ Fredoka (display) and Nunito (body), both from Google Fonts (`next/font/google`)
 
 - UI icons: inline stroke SVG, 24px viewBox, 2.2 to 2.6px stroke, round caps and joins, `currentColor`.
 - Illustrations: flat shapes with `ink` outlines in the flower colours; faces are two dots and a small smile.
-- Stickers: 16, in `public/stickers`. The owner draws them; their drawings are WebP, the rest are placeholder SVGs from the design system. Unearned ones are shown faded, never as a question mark.
+- Stickers: 14, in `public/stickers`. The owner draws them; their drawings are WebP, the rest are placeholder SVGs from the design system. Unearned ones are shown faded, never as a question mark.
 
 ## Components
 
@@ -126,8 +126,8 @@ Built in the design system with live previews: Button, IconButton, ActionCard, D
 2. **Home, puzzle in progress**: garden card, "Continue puzzle" action card, "Start a new game" secondary button, sticker strip.
 3. **Start a new game?**: bottom sheet over Home, only when a puzzle is in progress. "Keep playing" (primary) or "Yes, start fresh" (destructive).
 4. **What will you plant?**: Seedling, Sprout, Bud, Bloom. Bloom is locked until the player wins a Bud game.
-5. **Playing**: header (back, difficulty and timer, Stickers shortcut), status row (leaves, growth bar, squares left), board, Undo/Notes/Hint, number pad. Three mistakes allowed, shown as leaves.
+5. **Playing**: header (back, difficulty and timer, Stickers shortcut), status row (leaves, growth bar, squares left), board, Give up/Undo, number pad. Give up asks first, then starts a fresh puzzle at the same level. Three mistakes allowed, shown as leaves. From 1024px wide the back button and leaves sit in the window's top-left corner, Stickers and the sound toggle in the top-right, the board on the left and everything else in a 340px column on the right, with the number pad as 3 x 3 plus a full-width erase. On computers the keyboard plays too: arrows move, 1-9 place, Delete or 0 erases, Z undo.
 6. **Puzzle solved**: flower in a pot, "New sticker" card when one was earned, stat chips, "Plant it in my garden" and "Play another".
-7. **Sticker book**: progress, three-column grid of all 16 stickers (unearned faded), and a detail sheet on tap with how it was earned or how to earn it.
+7. **Sticker book**: progress, three-column grid of all 14 stickers (unearned faded), and a detail sheet on tap with how it was earned or how to earn it.
 
 The garden growth idea is parked; Home only shows a static garden card for now.

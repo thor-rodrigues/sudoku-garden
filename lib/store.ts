@@ -39,7 +39,12 @@ export const save = (saved: Saved | null) => write("saved-game", saved);
 
 export function useSaved(): Saved | null {
   const value = useStored("saved-game");
-  return useMemo(() => (value ? JSON.parse(value) : null), [value]);
+  return useMemo(() => {
+    const saved: Saved | null = value ? JSON.parse(value) : null;
+    // Games saved while notes existed kept {values, notes} in history; undo now expects plain grids.
+    if (saved) saved.game.history = saved.game.history.map((h: unknown) => (Array.isArray(h) ? h : (h as { values: number[] }).values));
+    return saved;
+  }, [value]);
 }
 
 export function useProgress() {

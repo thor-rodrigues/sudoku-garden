@@ -24,7 +24,7 @@ export default function Book() {
   const hint = current && !earnedOn ? current.progress?.(progress, new Date()) : null;
 
   return (
-    <main className="mx-auto flex w-full max-w-[430px] flex-1 flex-col gap-3.5 px-4 pt-4 pb-8">
+    <main className="mx-auto flex w-full max-w-[430px] flex-1 flex-col gap-3.5 px-4 pt-4 pb-8 lg:max-w-[1000px] lg:px-8 lg:pt-8">
       <header className="flex items-center gap-3.5">
         <button
           type="button"
@@ -49,9 +49,9 @@ export default function Book() {
           <ProgressIndicator className="h-full rounded-full bg-marigold" />
         </ProgressTrack>
       </Progress>
-      <p className="text-meta text-ink-muted">Tap a sticker to see how to earn it.</p>
+      <p className="text-meta text-ink-muted">Pick a sticker to see how to earn it.</p>
 
-      <ul className="grid grid-cols-3 gap-2.5">
+      <ul className="grid grid-cols-3 gap-2.5 lg:grid-cols-7 lg:gap-4">
         {stickers.map((s, i) => {
           const earned = Boolean(progress.stickers[s.id]);
           return (
@@ -67,7 +67,7 @@ export default function Book() {
                 {progress.stickers[s.id] === today && (
                   <span className="absolute -top-2.5 -right-1 rounded-full border-2 border-ink bg-petal-pale px-2 font-body text-micro font-extrabold text-ink">New</span>
                 )}
-                <StickerArt id={s.id} earned={earned} size={60} tilt={tilts[i]} />
+                <StickerArt id={s.id} earned={earned} size={60} tilt={tilts[i % tilts.length]} />
                 {s.name}
               </button>
             </li>
@@ -77,10 +77,10 @@ export default function Book() {
 
       <Dialog open={Boolean(current)} onOpenChange={(isOpen) => !isOpen && setOpen(null)}>
         <DialogBackdrop className="fixed inset-0 bg-scrim" />
-        <DialogContent className="fixed inset-x-0 top-auto bottom-0 m-0 flex w-full max-w-none flex-col items-center gap-3 rounded-t-panel border-t-2 border-ink bg-surface px-5 pt-3.5 pb-[max(34px,env(safe-area-inset-bottom))] text-center text-ink">
+        <DialogContent className="fixed inset-x-0 top-auto bottom-0 m-0 flex w-full max-w-none flex-col items-center gap-3 rounded-t-panel border-t-2 border-ink bg-surface px-5 pt-3.5 pb-[max(34px,env(safe-area-inset-bottom))] text-center text-ink lg:inset-auto lg:top-1/2 lg:left-1/2 lg:max-w-md lg:-translate-1/2 lg:rounded-panel lg:border-2 lg:p-6">
           {current && (
             <>
-              <span aria-hidden="true" className="h-1.25 w-11 rounded-full bg-line-locked" />
+              <span aria-hidden="true" className="h-1.25 w-11 rounded-full bg-line-locked lg:hidden" />
               <StickerArt id={current.id} earned={Boolean(earnedOn)} size={128} tilt={-6} />
               <span
                 className={`rounded-full px-3 py-1 text-eyebrow font-extrabold ${earnedOn ? "bg-leaf-pale text-leaf-deep" : "bg-line text-ink-soft"}`}

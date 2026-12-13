@@ -6,7 +6,7 @@ export type Progress = {
   stickers: Record<string, string>;
 };
 
-export type Win = { difficulty: Difficulty; at: Date; seconds: number; mistakes: number; hints: number; usedNotes: boolean };
+export type Win = { difficulty: Difficulty; at: Date; seconds: number; mistakes: number };
 
 export const emptyProgress: Progress = { wins: { seedling: 0, sprout: 0, bud: 0, bloom: 0 }, days: {}, stickers: {} };
 
@@ -50,7 +50,6 @@ export const stickers: Sticker[] = [
   },
   { id: "ladybug-luck", name: "Ladybug luck", how: "Solve a puzzle without a mistake", earns: (_, w) => w.mistakes === 0 },
   { id: "slow-and-steady", name: "Tea break", how: "Keep going past 30 minutes", earns: (_, w) => w.seconds >= 30 * 60 },
-  { id: "free-flutter", name: "Free flutter", how: "Solve a puzzle without hints", earns: (_, w) => w.hints === 0 },
   {
     id: "daily-watering",
     name: "Daily watering",
@@ -81,7 +80,6 @@ export const stickers: Sticker[] = [
   },
   { id: "early-bird", name: "Early bird", how: "Solve a puzzle between 4 and 8 am", earns: (_, w) => w.at.getHours() >= 4 && w.at.getHours() < 8 },
   { id: "night-owl", name: "Night owl", how: "Solve a puzzle after midnight", earns: (_, w) => w.at.getHours() < 4 },
-  { id: "lucky-clover", name: "Lucky clover", how: "Solve a puzzle without using notes", earns: (_, w) => !w.usedNotes },
   {
     id: "happy-cow",
     name: "Happy cow",

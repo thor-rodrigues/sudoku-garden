@@ -2,7 +2,7 @@ import { expect, test } from "bun:test";
 import { applyWin, emptyProgress, stickers, type Win } from "./stickers";
 
 const at = (day: number, hour = 14) => new Date(2026, 11, day, hour);
-const win = (over: Partial<Win> = {}): Win => ({ difficulty: "seedling", at: at(10), seconds: 300, mistakes: 1, hints: 1, usedNotes: true, ...over });
+const win = (over: Partial<Win> = {}): Win => ({ difficulty: "seedling", at: at(10), seconds: 300, mistakes: 1, ...over });
 
 test("a messy first win earns the love note and the first sprout", () => {
   const { progress, earned } = applyWin(emptyProgress, win());
@@ -11,9 +11,9 @@ test("a messy first win earns the love note and the first sprout", () => {
   expect(progress.stickers["first-sprout"]).toBe("2026-12-10");
 });
 
-test("a clean win earns the ladybug, butterfly and clover", () => {
-  const { earned } = applyWin(emptyProgress, win({ mistakes: 0, hints: 0, usedNotes: false }));
-  expect(earned).toEqual(["with-love", "first-sprout", "ladybug-luck", "free-flutter", "lucky-clover"]);
+test("a clean win earns the ladybug", () => {
+  const { earned } = applyWin(emptyProgress, win({ mistakes: 0 }));
+  expect(earned).toEqual(["with-love", "first-sprout", "ladybug-luck"]);
 });
 
 test("stickers are earned once", () => {
