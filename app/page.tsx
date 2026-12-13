@@ -4,7 +4,7 @@ import StartOnAnyKey from "./start-on-any-key";
 
 // Odd spots only show on wide screens, so phones keep the five-flower row.
 const flowers = [6, 17, 28, 39, 50, 61, 72, 83, 94];
-const blooms = ["bloom-coral", "bloom-yellow", "bloom-pink"];
+const blooms = ["bloom-coral", "bloom-yellow", "bloom-lilac", "bloom-pink", "bloom-blue", "bloom-daisy", "bloom-pink", "bloom-lilac", "bloom-yellow"];
 
 export default function Title() {
   return (
@@ -34,7 +34,7 @@ export default function Title() {
         {flowers.map((x, i) => (
           <img
             key={x}
-            src={`/art/${blooms[i % 3]}.webp`}
+            src={`/art/${blooms[i]}.webp`}
             alt=""
             className={`absolute w-12 ${i % 2 ? "hidden lg:block" : ""}`}
             style={{ left: `calc(${x}% - 24px)`, top: i % 2 ? 18 : i % 4 ? 8 : 28 }}
