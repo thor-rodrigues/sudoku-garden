@@ -47,3 +47,16 @@ export function setMusic(on: boolean) {
 }
 
 export const useMusicOn = () => useSyncExternalStore(subscribe, musicOn, () => true);
+
+export type Sound = "place" | "mistake" | "erase" | "complete" | "solved" | "sticker";
+
+const sounds = new Map<Sound, HTMLAudioElement>();
+
+// A missing file just fails to play, so sounds start working as soon as their file is added.
+export function playSound(name: Sound) {
+  if (!musicOn()) return;
+  let sound = sounds.get(name);
+  if (!sound) sounds.set(name, (sound = new Audio(`/sfx/${name}.mp3`)));
+  sound.currentTime = 0;
+  sound.play().catch(() => {});
+}

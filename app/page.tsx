@@ -2,10 +2,6 @@ import Link from "next/link";
 import SoundToggle from "./sound-toggle";
 import StartOnAnyKey from "./start-on-any-key";
 
-// Odd spots only show on wide screens, so phones keep the five-flower row.
-const flowers = [6, 17, 28, 39, 50, 61, 72, 83, 94];
-const blooms = ["bloom-coral", "bloom-yellow", "bloom-lilac", "bloom-pink", "bloom-blue", "bloom-daisy", "bloom-pink", "bloom-lilac", "bloom-yellow"];
-
 export default function Title() {
   return (
     <main className="relative mx-auto flex w-full max-w-[430px] flex-1 flex-col items-center overflow-hidden px-6 lg:max-w-none">
@@ -30,18 +26,7 @@ export default function Title() {
         <p className="hidden text-meta text-ink-muted [@media(hover:hover)]:block">or press any key</p>
       </div>
 
-      <div aria-hidden="true" className="relative -mx-6 h-40 w-[calc(100%+3rem)]">
-        {flowers.map((x, i) => (
-          <img
-            key={x}
-            src={`/art/${blooms[i]}.webp`}
-            alt=""
-            className={`absolute w-12 ${i % 2 ? "hidden lg:block" : ""}`}
-            style={{ left: `calc(${x}% - 24px)`, top: i % 2 ? 18 : i % 4 ? 8 : 28 }}
-          />
-        ))}
-        <img src="/art/grass.svg" alt="" className="absolute inset-x-0 bottom-0 h-14 w-full" />
-      </div>
+      <div aria-hidden="true" className="relative -mx-6 mt-6 h-40 w-[calc(100%+3rem)] lg:h-48 bg-[url(/art/grass.webp)] bg-size-[auto_100%] bg-position-[left_bottom] bg-repeat-x" />
     </main>
   );
 }

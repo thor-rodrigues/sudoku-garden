@@ -27,6 +27,7 @@ import {
   undo,
   type Game as GameState,
 } from "@/lib/game";
+import { playSound, type Sound } from "@/lib/music";
 import { recordWin, save, useSaved, type Saved } from "@/lib/store";
 import { difficultyNames, type Difficulty } from "@/lib/sudoku";
 import SoundToggle from "../../sound-toggle";
@@ -34,6 +35,18 @@ import StickerArt from "../../sticker-art";
 
 const digits = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 const box = (i: number) => Math.floor(i / 27) * 3 + Math.floor((i % 9) / 3);
+
+function soundFor(prev: GameState, next: GameState): Sound | null {
+  if (isSolved(next)) return "solved";
+  if (next.mistakes > prev.mistakes) return "mistake";
+  const cell = next.values.findIndex((v, i) => v !== prev.values[i]);
+  if (cell < 0) return null;
+  if (!next.values[cell]) return "erase";
+  const done = (same: (i: number) => boolean) => next.values.every((v, i) => !same(i) || v === next.solution[i]);
+  const row = (i: number) => Math.floor(i / 9) === Math.floor(cell / 9);
+  const col = (i: number) => i % 9 === cell % 9;
+  return done(row) || done(col) || done((i) => box(i) === box(cell)) ? "complete" : "place";
+}
 
 export default function GameScreen() {
   const { difficulty } = useParams<{ difficulty: Difficulty }>();
@@ -85,9 +98,13 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
   });
 
   function update(next: GameState) {
+    if (next === game) return;
     setGame(next);
+    const sound = soundFor(game, next);
+    if (sound) playSound(sound);
     if (isSolved(next) && !isSolved(game)) {
       const earned = recordWin({ difficulty, at: new Date(), seconds, mistakes: next.mistakes });
+      if (earned.length) setTimeout(() => playSound("sticker"), 900);
       router.replace(`/solved?d=${difficulty}&t=${seconds}&m=${next.mistakes}&s=${earned.join(",")}`);
     }
   }

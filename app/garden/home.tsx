@@ -21,13 +21,8 @@ import StickerArt from "../sticker-art";
 const blooms = ["bloom-coral", "bloom-yellow", "bloom-lilac", "bloom-pink", "bloom-blue", "bloom-daisy"];
 
 const spots = [
-  [11, 46],
-  [25, 28],
-  [39, 54],
-  [53, 24],
-  [67, 50],
-  [80, 32],
-  [92, 60],
+  [10, 42], [24, 14], [38, 46], [52, 18], [66, 40], [80, 12], [93, 44],
+  [17, 30], [31, 8], [45, 32], [59, 6], [73, 28], [87, 34], [4, 10],
 ];
 
 function greeting() {
@@ -65,14 +60,21 @@ export default function Home() {
             {count} {count === 1 ? "flower" : "flowers"}
           </span>
         </div>
-        <div className="relative h-37.5 lg:h-56">
+        <div className="relative flex h-37.5 flex-col justify-between lg:h-56">
           {count === 0 && (
             <p className="px-4 pt-6 text-meta text-ink-muted">Your first flower blooms when you solve a puzzle.</p>
           )}
-          {spots.slice(0, count).map(([x, y], i) => (
-            <img key={x} src={`/art/${blooms[i % blooms.length]}.webp`} alt="" className="absolute w-12 -translate-x-1/2 -translate-y-1/2 lg:w-16" style={{ left: `${x}%`, top: `${(y / 150) * 100}%` }} />
-          ))}
-          <img src="/art/grass.svg" alt="" className="absolute inset-x-0 bottom-0 h-10.5 w-full" />
+          <div className="relative mt-auto h-28 lg:h-44 bg-[url(/art/grass.webp)] bg-size-[auto_100%] bg-position-[left_bottom] bg-repeat-x">
+            {spots.slice(0, count).map(([x, y], i) => (
+              <img
+                key={x}
+                src={`/art/${blooms[i % blooms.length]}.webp`}
+                alt=""
+                className="absolute w-11 -translate-x-1/2 lg:w-16"
+                style={{ left: `${x}%`, bottom: `${y}%` }}
+              />
+            ))}
+          </div>
         </div>
       </section>
 
