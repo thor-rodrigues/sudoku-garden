@@ -18,7 +18,7 @@ import { difficultyNames } from "@/lib/sudoku";
 import SoundToggle from "../sound-toggle";
 import StickerArt from "../sticker-art";
 
-const blooms = ["flower", "bloom-coral", "bloom-yellow", "bloom-pink"];
+const blooms = ["bloom-coral", "bloom-yellow", "bloom-pink"];
 
 const spots = [
   [11, 46],

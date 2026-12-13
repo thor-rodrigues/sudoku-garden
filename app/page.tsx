@@ -3,7 +3,7 @@ import SoundToggle from "./sound-toggle";
 import StartOnAnyKey from "./start-on-any-key";
 
 const flowers = [8, 26, 50, 74, 92];
-const blooms = ["bloom-coral", "flower", "bloom-yellow", "flower", "bloom-pink"];
+const blooms = ["bloom-coral", "bloom-yellow", "bloom-pink", "bloom-coral", "bloom-yellow"];
 
 export default function Title() {
   return (
