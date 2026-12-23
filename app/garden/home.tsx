@@ -53,33 +53,8 @@ export default function Home() {
         </h1>
       </header>
 
-      <section aria-label="Your garden" className="overflow-hidden lg:col-span-2 rounded-panel border-2 border-line bg-surface-raised">
-        <div className="flex items-baseline justify-between px-4 pt-4">
-          <h2 className="font-display text-section font-semibold">Your garden</h2>
-          <span className="text-meta text-ink-muted">
-            {count} {count === 1 ? "flower" : "flowers"}
-          </span>
-        </div>
-        <div className="relative flex h-37.5 flex-col justify-between lg:h-56">
-          {count === 0 && (
-            <p className="px-4 pt-6 text-meta text-ink-muted">Your first flower blooms when you solve a puzzle.</p>
-          )}
-          <div className="relative mt-auto h-28 lg:h-44 bg-[url(/art/grass.webp)] bg-size-[auto_100%] bg-position-[left_bottom] bg-repeat-x">
-            {spots.slice(0, count).map(([x, y], i) => (
-              <img
-                key={x}
-                src={`/art/${blooms[i % blooms.length]}.webp`}
-                alt=""
-                className="absolute w-11 -translate-x-1/2 lg:w-16"
-                style={{ left: `${x}%`, bottom: `${y}%` }}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {saved ? (
-        <div className="flex flex-col gap-3.5">
+      <div className="flex flex-col gap-3.5">
+        {saved ? (
           <Link href={`/play/${saved.game.difficulty}`} className="press-lg flex items-center gap-3.5 rounded-card bg-leaf px-4 py-3.5 text-on-leaf">
             <span className="flex flex-1 flex-col gap-0.5">
               <span className="font-display text-section font-semibold">Continue puzzle</span>
@@ -89,6 +64,16 @@ export default function Home() {
             </span>
             <PlayIcon />
           </Link>
+        ) : (
+          <Link href="/new" className="press-lg flex items-center gap-3.5 rounded-card bg-leaf p-4 text-on-leaf">
+            <span className="flex flex-1 flex-col gap-0.5">
+              <span className="font-display text-section font-semibold">Start a new game</span>
+              <span className="text-meta">Pick a difficulty and plant a puzzle</span>
+            </span>
+            <PlusIcon />
+          </Link>
+        )}
+        {saved && (
           <AlertDialog>
             <AlertDialogTrigger className="press-md min-h-13 rounded-full bg-surface-raised font-display text-button font-semibold text-ink">
               Start a new game
@@ -120,18 +105,35 @@ export default function Home() {
               </div>
             </AlertDialogContent>
           </AlertDialog>
-        </div>
-      ) : (
-        <Link href="/new" className="press-lg flex items-center gap-3.5 rounded-card bg-leaf p-4 text-on-leaf">
-          <span className="flex flex-1 flex-col gap-0.5">
-            <span className="font-display text-section font-semibold">Start a new game</span>
-            <span className="text-meta">Pick a difficulty and plant a puzzle</span>
-          </span>
-          <PlusIcon />
-        </Link>
-      )}
+        )}
+      </div>
 
-      <Link href="/stickers" className="mt-auto flex lg:mt-0 flex-col gap-2.5 rounded-panel border-2 border-line bg-surface-raised px-4 py-3.5 text-ink hover:border-line-locked">
+      <section aria-label="Your garden" className="mt-auto overflow-hidden lg:order-last lg:mt-0 lg:col-span-2 rounded-panel border-2 border-line bg-surface-raised">
+        <div className="flex items-baseline justify-between px-4 pt-4">
+          <h2 className="font-display text-section font-semibold">Your garden</h2>
+          <span className="text-meta text-ink-muted">
+            {count} {count === 1 ? "flower" : "flowers"}
+          </span>
+        </div>
+        <div className="relative flex h-37.5 flex-col justify-between lg:h-56">
+          {count === 0 && (
+            <p className="px-4 pt-6 text-meta text-ink-muted">Your first flower blooms when you solve a puzzle.</p>
+          )}
+          <div className="relative mt-auto h-28 lg:h-44 bg-[url(/art/grass.webp)] bg-size-[auto_100%] bg-position-[left_bottom] bg-repeat-x">
+            {spots.slice(0, count).map(([x, y], i) => (
+              <img
+                key={x}
+                src={`/art/${blooms[i % blooms.length]}.webp`}
+                alt=""
+                className="absolute w-11 -translate-x-1/2 lg:w-16"
+                style={{ left: `${x}%`, bottom: `${y}%` }}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <Link href="/stickers" className="flex flex-col gap-2.5 rounded-panel border-2 border-line bg-surface-raised px-4 py-3.5 text-ink hover:border-line-locked">
         <span className="flex items-baseline justify-between">
           <span className="font-display text-section font-semibold">My stickers</span>
           <span className="text-meta font-extrabold text-leaf">

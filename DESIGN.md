@@ -89,7 +89,7 @@ Fredoka (display) and Nunito (body), both from Google Fonts (`next/font/google`)
 - One primary (`leaf`) button per screen. The destructive `coral-soft` button is never primary; in a confirmation the safe choice is primary and sits on top.
 - Each sibling choice gets its own pastel (difficulties, tools).
 - Phone first, designed at 390 x 844. Tap targets at least 44 x 44px; board cells can't reach that on a phone, so sliding a finger moves the selection. Inputs at least 16px.
-- Desktop from 1024px (`lg:`): Title spans the window with more flowers; Home puts the garden full width with actions and stickers side by side; difficulty cards in a 2 x 2 grid; Puzzle solved puts the flower beside the results; the sticker book shows 7 columns; bottom sheets become centred cards.
+- Desktop from 1024px (`lg:`): Title spans the window with more flowers; Home puts actions and stickers side by side with the garden full width below; difficulty cards in a 2 x 2 grid; Puzzle solved puts the flower beside the results; the sticker book shows 7 columns; bottom sheets become centred cards.
 - Focus: 3px `ink` outline, 3px offset (keyboard focus only). Board cells use a 3px inset `ink` ring instead, since their box clips outlines.
 - Real `<button>` and `<a>` elements; icon-only controls get `aria-label`; board cells get labels like "Row 5, column 5, 7".
 - Motion is only the press and hover translate, plus one mistake moment: the cell shakes, the lost leaf falls and fades, and the wrong number fades out. Under `prefers-reduced-motion` drop everything but that last fade; the red cell and faded leaf still show the mistake.
@@ -123,8 +123,8 @@ Built in the design system with live previews: Button, IconButton, ActionCard, D
 ## Screens and flow (Version 1)
 
 0. **Title screen** (`/`): Ines waving, the name, the sun, a row of flowers and one Start button. Any key also starts on desktop, where "or press any key" shows. Home lives at `/garden`.
-1. **Home, no puzzle in progress**: garden card, "Start a new game" action card, sticker strip. Start goes straight to difficulty.
-2. **Home, puzzle in progress**: garden card, "Continue puzzle" action card, "Start a new game" secondary button, sticker strip.
+1. **Home, no puzzle in progress**: "Start a new game" action card, garden card, sticker strip. Start goes straight to difficulty.
+2. **Home, puzzle in progress**: "Continue puzzle" action card, "Start a new game" secondary button, garden card, sticker strip.
 3. **Start a new game?**: bottom sheet over Home, only when a puzzle is in progress. "Keep playing" (primary) or "Yes, start fresh" (destructive).
 4. **What will you plant?**: Seedling, Sprout, Bud, Bloom. Bloom is locked until the player wins a Bud game.
 5. **Playing**: header (back, difficulty and timer, Stickers shortcut), status row (leaves, growth bar, squares left), board, Undo, number pad. On touch, sliding a finger over the board moves the selection until it lifts, with a small magnifier above the finger (hidden for the first 150ms, so quick taps don't flash it). Three mistakes allowed, shown as leaves. A wrong number shakes, stays red for 1 second, then fades out over 0.4 seconds, leaving a normal empty cell; the lost leaf stays lost, and the third mistake stays on the board. From 1024px wide the back button and leaves sit in the window's top-left corner, Stickers and the sound toggle in the top-right, the board on the left and everything else in a 340px column on the right, with the number pad as 3 x 3 plus a full-width erase. On computers the keyboard plays too: arrows move, 1-9 place, Delete or 0 erases, Z undo.
