@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Progress, ProgressIndicator, ProgressTrack } from "@ui-sdk/react/progress";
 import {
   MAX_MISTAKES,
@@ -55,6 +55,7 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
   const [game, setGame] = useState(start.game);
   const [seconds, setSeconds] = useState(start.seconds);
   const [selected, setSelected] = useState(() => game.values.findIndex((v, i) => v !== game.solution[i]));
+  const selectedCell = useRef<HTMLButtonElement>(null);
   const over = isOver(game);
 
   useEffect(() => {
@@ -92,6 +93,8 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
     setGame(next);
     const sound = soundFor(game, next);
     if (sound) playSound(sound);
+    // Animate `translate` only: globals.css switches it off for reduced motion.
+    if (next.mistakes > game.mistakes) selectedCell.current?.animate({ translate: ["0", "-5px", "5px", "-4px", "4px", "0"] }, 350);
     if (isSolved(next) && !isSolved(game)) {
       const earned = recordWin({ difficulty, at: new Date(), seconds, mistakes: next.mistakes });
       if (earned.length) setTimeout(() => playSound("sticker"), 900);
@@ -126,7 +129,14 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
   const leaves = (
     <div role="img" aria-label={`${MAX_MISTAKES - game.mistakes} of ${MAX_MISTAKES} leaves left`} className="flex gap-0.5">
       {Array.from({ length: MAX_MISTAKES }, (_, i) => (
-        <img key={i} src="/art/leaf.webp" alt="" className={`h-6 w-auto lg:h-8 ${i < MAX_MISTAKES - game.mistakes ? "" : "opacity-40 grayscale"}`} />
+        <span key={i} className="relative">
+          <img src="/art/leaf.webp" alt="" className="h-6 w-auto opacity-40 grayscale lg:h-8" />
+          <img
+            src="/art/leaf.webp"
+            alt=""
+            className={`pointer-events-none absolute inset-0 h-6 w-auto transition duration-900 ease-in motion-reduce:transition-none lg:h-8 ${i < MAX_MISTAKES - game.mistakes ? "" : "translate-y-20 rotate-90 opacity-0"}`}
+          />
+        </span>
       ))}
     </div>
   );
@@ -171,6 +181,7 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
               return (
                 <button
                   key={i}
+                  ref={i === selected ? selectedCell : undefined}
                   type="button"
                   aria-label={`Row ${Math.floor(i / 9) + 1}, column ${(i % 9) + 1}, ${v || "empty"}`}
                   aria-pressed={i === selected}

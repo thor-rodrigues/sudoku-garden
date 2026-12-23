@@ -38,9 +38,9 @@ Use these as CSS custom properties (and Tailwind theme values). Never hard-code 
 | `cell-peer` | `#F1F6E8` | Row, column and box of the selected cell |
 | `cell-match` | `#CFE3B4` | Cells with the selected digit |
 | `cell-selected` | `#F9CFDB` | Selected cell |
-| `cell-wrong` | `#FBD3CC` | Background of a cell holding a wrong digit, whatever else is highlighted |
+| `cell-wrong` | `#C93A2B` | Background of a cell holding a wrong digit, whatever else is highlighted; strong so it can't pass for `cell-selected` |
 | `digit-player` | `#2E5E2B` | Digits the player entered (deep green, never a red) |
-| `digit-wrong` | `#B42318` | Wrong digits, always on `cell-wrong`; a selected wrong cell adds a 2px inset `ink` ring |
+| `digit-wrong` | `#FFFFFF` | Wrong digits, always on `cell-wrong`; a selected wrong cell adds a 2px inset `ink` ring |
 | `petal` / `petal-pale` | `#E07A93` / `#F9D3DC` | Pink flowers / Bud card, Erase key, New badge |
 | `sun` / `sun-pale` | `#F4C35B` / `#FCE3A6` | Sun, flower centres / Sprout card, Stickers button |
 | `lilac` / `lilac-pale` | `#9C8FE0` / `#DCD6F5` | Lilac flowers / Bloom card, Undo |
@@ -92,7 +92,7 @@ Fredoka (display) and Nunito (body), both from Google Fonts (`next/font/google`)
 - Desktop from 1024px (`lg:`): Title spans the window with more flowers; Home puts the garden full width with actions and stickers side by side; difficulty cards in a 2 x 2 grid; Puzzle solved puts the flower beside the results; the sticker book shows 7 columns; bottom sheets become centred cards.
 - Focus: 3px `ink` outline, 3px offset (keyboard focus only). Board cells use a 3px inset `ink` ring instead, since their box clips outlines.
 - Real `<button>` and `<a>` elements; icon-only controls get `aria-label`; board cells get labels like "Row 5, column 5, 7".
-- Motion is only the press and hover translate; drop it under `prefers-reduced-motion`.
+- Motion is only the press and hover translate, plus one mistake moment: the cell shakes and the lost leaf falls and fades. Drop it all under `prefers-reduced-motion`; the red cell and faded leaf still show the mistake.
 - Keep text at 4.5:1. Text on `leaf` is `on-leaf`, never `leaf-pale`. The New badge is on `petal-pale`, never `petal`.
 
 ## Writing
