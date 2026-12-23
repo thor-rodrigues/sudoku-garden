@@ -56,7 +56,7 @@ const sounds = new Map<Sound, HTMLAudioElement>();
 export function playSound(name: Sound) {
   if (!musicOn()) return;
   let sound = sounds.get(name);
-  if (!sound) sounds.set(name, (sound = new Audio(`/sfx/${name}.mp3`)));
+  if (!sound) sounds.set(name, (sound = new Audio(`/sfx/${name}.m4a`)));
   sound.currentTime = 0;
   sound.play().catch(() => {});
 }

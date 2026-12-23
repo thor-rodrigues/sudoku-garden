@@ -108,7 +108,7 @@ Fredoka (display) and Nunito (body), both from Google Fonts (`next/font/google`)
 - The theme is `public/audio/theme.mp3`, looped. It is the user's own composition; never generate or add music.
 - It starts on the first tap or key press (iPhones block sound before that), pauses when the app goes to the background, and resumes when it comes back.
 - The round Music switch sits top-left on the title screen and Home. Its on/off choice is saved on the device; music is on by default.
-- Sound effects live in `public/sfx/` as `place`, `mistake`, `erase`, `complete` (a row, column or box finished), `solved` and `sticker`, all `.mp3`. The same switch turns them off. A missing file is skipped silently.
+- Sound effects live in `public/sfx/` as `place`, `mistake`, `erase`, `complete` (a row, column or box finished), `solved` and `sticker`, all `.m4a`. The current ones are generated placeholders the owner may replace. The same switch turns them off. A missing file is skipped silently.
 
 ## Icons and illustration
 
