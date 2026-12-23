@@ -87,6 +87,13 @@
   --shadow-press-sm: 2px 2px 0 var(--color-ink);
   --shadow-press-md: 3px 3px 0 var(--color-ink);
   --shadow-press-lg: 4px 4px 0 var(--color-ink);
+
+  --animate-fade-mistake: fade-mistake 400ms ease-out 1s forwards;
+  @keyframes fade-mistake {
+    to {
+      opacity: 0;
+    }
+  }
 }
 
 @utility press-md {

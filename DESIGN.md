@@ -92,7 +92,7 @@ Fredoka (display) and Nunito (body), both from Google Fonts (`next/font/google`)
 - Desktop from 1024px (`lg:`): Title spans the window with more flowers; Home puts the garden full width with actions and stickers side by side; difficulty cards in a 2 x 2 grid; Puzzle solved puts the flower beside the results; the sticker book shows 7 columns; bottom sheets become centred cards.
 - Focus: 3px `ink` outline, 3px offset (keyboard focus only). Board cells use a 3px inset `ink` ring instead, since their box clips outlines.
 - Real `<button>` and `<a>` elements; icon-only controls get `aria-label`; board cells get labels like "Row 5, column 5, 7".
-- Motion is only the press and hover translate, plus one mistake moment: the cell shakes and the lost leaf falls and fades. Drop it all under `prefers-reduced-motion`; the red cell and faded leaf still show the mistake.
+- Motion is only the press and hover translate, plus one mistake moment: the cell shakes, the lost leaf falls and fades, and the wrong number fades out. Under `prefers-reduced-motion` drop everything but that last fade; the red cell and faded leaf still show the mistake.
 - Keep text at 4.5:1. Text on `leaf` is `on-leaf`, never `leaf-pale`. The New badge is on `petal-pale`, never `petal`.
 
 ## Writing
@@ -127,7 +127,7 @@ Built in the design system with live previews: Button, IconButton, ActionCard, D
 2. **Home, puzzle in progress**: garden card, "Continue puzzle" action card, "Start a new game" secondary button, sticker strip.
 3. **Start a new game?**: bottom sheet over Home, only when a puzzle is in progress. "Keep playing" (primary) or "Yes, start fresh" (destructive).
 4. **What will you plant?**: Seedling, Sprout, Bud, Bloom. Bloom is locked until the player wins a Bud game.
-5. **Playing**: header (back, difficulty and timer, Stickers shortcut), status row (leaves, growth bar, squares left), board, Undo, number pad. Three mistakes allowed, shown as leaves. From 1024px wide the back button and leaves sit in the window's top-left corner, Stickers and the sound toggle in the top-right, the board on the left and everything else in a 340px column on the right, with the number pad as 3 x 3 plus a full-width erase. On computers the keyboard plays too: arrows move, 1-9 place, Delete or 0 erases, Z undo.
+5. **Playing**: header (back, difficulty and timer, Stickers shortcut), status row (leaves, growth bar, squares left), board, Undo, number pad. Three mistakes allowed, shown as leaves. A wrong number shakes, stays red for 1 second, then fades out over 0.4 seconds, leaving a normal empty cell; the lost leaf stays lost, and the third mistake stays on the board. From 1024px wide the back button and leaves sit in the window's top-left corner, Stickers and the sound toggle in the top-right, the board on the left and everything else in a 340px column on the right, with the number pad as 3 x 3 plus a full-width erase. On computers the keyboard plays too: arrows move, 1-9 place, Delete or 0 erases, Z undo.
 6. **Puzzle solved**: flower in a pot, "New sticker" card when one was earned, stat chips, "Plant it in my garden" and "Play another".
 7. **Sticker book**: progress, three-column grid of all 14 stickers (unearned faded), and a detail sheet on tap with how it was earned or how to earn it.
 

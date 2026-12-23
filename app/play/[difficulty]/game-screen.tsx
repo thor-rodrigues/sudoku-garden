@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { Progress, ProgressIndicator, ProgressTrack } from "@ui-sdk/react/progress";
 import {
   MAX_MISTAKES,
+  clearMistakes,
   clock,
   erase,
   isOver,
@@ -67,6 +68,13 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
   useEffect(() => save({ game, seconds }), [game, seconds]);
 
   useEffect(() => {
+    if (over || !game.mistakes) return;
+    // Must match the length of --animate-fade-mistake in globals.css.
+    const id = setTimeout(() => setGame(clearMistakes), 1400);
+    return () => clearTimeout(id);
+  }, [over, game.mistakes]);
+
+  useEffect(() => {
     if (over) return;
     function onKey(e: KeyboardEvent) {
       if (e.altKey || ((e.metaKey || e.ctrlKey) && e.key !== "z")) return;
@@ -107,9 +115,8 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
 
   function cellClass(i: number) {
     const peer = i !== selected && (i % 9 === selected % 9 || Math.floor(i / 9) === Math.floor(selected / 9) || box(i) === box(selected));
-    if (isWrong(game, i)) return `bg-cell-wrong text-digit-wrong font-semibold ${i === selected ? "ring-2 ring-ink ring-inset" : ""}`;
     const background =
-      i === selected ? "bg-cell-selected" : value && game.values[i] === value ? "bg-cell-match" : peer ? "bg-cell-peer" : "bg-surface-raised";
+      i === selected ? "bg-cell-selected" : value && game.values[i] === value && !isWrong(game, i) ? "bg-cell-match" : peer ? "bg-cell-peer" : "bg-surface-raised";
     return `${background} ${game.puzzle[i] ? "text-ink font-semibold" : "text-digit-player font-medium"}`;
   }
 
@@ -186,9 +193,18 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
                   aria-label={`Row ${Math.floor(i / 9) + 1}, column ${(i % 9) + 1}, ${v || "empty"}`}
                   aria-pressed={i === selected}
                   onClick={() => setSelected(i)}
-                  className={`aspect-square cursor-pointer font-display text-digit-cell hover:brightness-95 active:brightness-90 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ink focus-visible:ring-inset lg:text-title ${cellClass(i)}`}
+                  className={`relative aspect-square cursor-pointer font-display text-digit-cell hover:brightness-95 active:brightness-90 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ink focus-visible:ring-inset lg:text-title ${cellClass(i)}`}
                 >
-                  {v || ""}
+                  {isWrong(game, i) ? (
+                    <span
+                      key={game.mistakes}
+                      className={`absolute inset-0 grid place-items-center bg-cell-wrong font-semibold text-digit-wrong ${i === selected ? "ring-2 ring-ink ring-inset" : ""} ${over ? "" : "animate-fade-mistake"}`}
+                    >
+                      {v}
+                    </span>
+                  ) : (
+                    v || ""
+                  )}
                 </button>
               );
             })}

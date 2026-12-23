@@ -52,6 +52,14 @@ export function undo(game: Game): Game {
   return { ...game, values, history: game.history.slice(0, -1) };
 }
 
+// Also cleans the history, so undo never brings a cleared mistake back.
+export function clearMistakes(game: Game): Game {
+  const grids = [...game.history, game.values].map((grid) => grid.map((v, i) => (v === game.solution[i] ? v : 0)));
+  const values = grids[grids.length - 1];
+  const history = grids.slice(0, -1).filter((grid, k) => grid.some((v, i) => v !== grids[k + 1][i]));
+  return { ...game, values, history };
+}
+
 export const isWrong = (game: Game, cell: number) => game.values[cell] !== 0 && game.values[cell] !== game.solution[cell];
 
 export const isSolved = (game: Game) => game.values.every((v, i) => v === game.solution[i]);

@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { erase, isOver, isSolved, isWrong, newGame, place, remaining, squaresLeft, undo, type Game } from "./game";
+import { clearMistakes, erase, isOver, isSolved, isWrong, newGame, place, remaining, squaresLeft, undo, type Game } from "./game";
 
 const game = newGame("seedling");
 const empty = game.puzzle.indexOf(0);
@@ -34,6 +34,16 @@ test("erase clears the cell, undo steps back but keeps mistakes", () => {
   expect(back.values[empty]).toBe(0);
   expect(back.mistakes).toBe(1);
   expect(undo(game)).toBe(game);
+});
+
+test("clearing a mistake keeps later moves and never comes back on undo", () => {
+  const other = game.puzzle.indexOf(0, empty + 1);
+  const g = clearMistakes(place(place(game, empty, wrong), other, game.solution[other]));
+  expect(g.values[empty]).toBe(0);
+  expect(g.values[other]).toBe(game.solution[other]);
+  expect(g.mistakes).toBe(1);
+  expect(undo(g).values).toEqual(game.values);
+  expect(undo(g).history).toEqual([]);
 });
 
 test("three mistakes end the game", () => {
