@@ -30,7 +30,7 @@ const box = (i: number) => Math.floor(i / 27) * 3 + Math.floor((i % 9) / 3);
 
 function soundFor(prev: GameState, next: GameState): Sound | null {
   if (isSolved(next)) return "solved";
-  if (next.mistakes > prev.mistakes) return "mistake";
+  if (next.mistakes > prev.mistakes) return isOver(next) ? "lost" : "mistake";
   const cell = next.values.findIndex((v, i) => v !== prev.values[i]);
   if (cell < 0) return null;
   if (!next.values[cell]) return "erase";
@@ -194,6 +194,7 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
       <div
         role="group"
         aria-label="Sudoku board"
+        data-no-tap-sound
         onPointerDown={(e) => {
           lastPointer.current = e.pointerType;
           slide(e);
@@ -258,11 +259,11 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
         </section>
       ) : (
         <>
-          <button type="button" onClick={() => update(undo(game))} className="press-md min-h-11 rounded-control bg-lilac-pale text-tool font-extrabold lg:col-start-2">
+          <button type="button" data-no-tap-sound onClick={() => update(undo(game))} className="press-md min-h-11 rounded-control bg-lilac-pale text-tool font-extrabold lg:col-start-2">
             Undo
           </button>
 
-          <div className="grid grid-cols-5 gap-2.5 lg:col-start-2 lg:grid-cols-3">
+          <div data-no-tap-sound className="grid grid-cols-5 gap-2.5 lg:col-start-2 lg:grid-cols-3">
             {digits.map((d) => {
               const left = remaining(game, d);
               return (

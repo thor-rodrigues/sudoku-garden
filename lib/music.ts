@@ -48,15 +48,31 @@ export function setMusic(on: boolean) {
 
 export const useMusicOn = () => useSyncExternalStore(subscribe, musicOn, () => true);
 
-export type Sound = "place" | "mistake" | "erase" | "complete" | "solved" | "sticker";
+const sounds = ["tap", "place", "mistake", "erase", "complete", "solved", "lost", "sticker"] as const;
+export type Sound = (typeof sounds)[number];
 
-const sounds = new Map<Sound, HTMLAudioElement>();
+// Decoded ahead of time and played with Web Audio: an <audio> element starts with a noticeable delay.
+let context: AudioContext | null = null;
+const buffers = new Map<Sound, AudioBuffer>();
 
-// A missing file just fails to play, so sounds start working as soon as their file is added.
+export function loadSounds() {
+  if (context) return;
+  const ctx = (context = new AudioContext());
+  for (const name of sounds) {
+    fetch(`/sfx/${name}.m4a`)
+      .then((file) => file.arrayBuffer())
+      .then((data) => ctx.decodeAudioData(data))
+      .then((buffer) => buffers.set(name, buffer))
+      .catch(() => {});
+  }
+}
+
 export function playSound(name: Sound) {
-  if (!musicOn()) return;
-  let sound = sounds.get(name);
-  if (!sound) sounds.set(name, (sound = new Audio(`/sfx/${name}.m4a`)));
-  sound.currentTime = 0;
-  sound.play().catch(() => {});
+  const buffer = buffers.get(name);
+  if (!musicOn() || !context || !buffer) return;
+  // Browsers keep it suspended until a tap, and iPhones suspend it again after a call.
+  if (context.state !== "running") context.resume().catch(() => {});
+  const source = new AudioBufferSourceNode(context, { buffer });
+  source.connect(context.destination);
+  source.start();
 }
