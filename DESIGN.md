@@ -69,7 +69,7 @@ Fredoka (display) and Nunito (body), both from Google Fonts (`next/font/google`)
 | `digit-key` | Fredoka | 24 / 1 | 600 | Number pad |
 | `body` | Nunito | 16 / 1.45 | 700 | Descriptions, dialog text |
 | `meta` | Nunito | 14 / 1.35 | 700 (800 for link-like counts) | Timers, counts, subtitles, chips |
-| `tool` | Nunito | 15 / 1.2 | 800 | Give up, Undo |
+| `tool` | Nunito | 15 / 1.2 | 800 | Undo |
 | `eyebrow` | Nunito | 13 / 1.2, 0.6px, uppercase | 800 | Label above a title |
 | `micro` | Nunito | 11 / 1.2 | 800 | Key sublabels, New badge |
 
@@ -127,7 +127,7 @@ Built in the design system with live previews: Button, IconButton, ActionCard, D
 2. **Home, puzzle in progress**: garden card, "Continue puzzle" action card, "Start a new game" secondary button, sticker strip.
 3. **Start a new game?**: bottom sheet over Home, only when a puzzle is in progress. "Keep playing" (primary) or "Yes, start fresh" (destructive).
 4. **What will you plant?**: Seedling, Sprout, Bud, Bloom. Bloom is locked until the player wins a Bud game.
-5. **Playing**: header (back, difficulty and timer, Stickers shortcut), status row (leaves, growth bar, squares left), board, Give up/Undo, number pad. Give up asks first, then starts a fresh puzzle at the same level. Three mistakes allowed, shown as leaves. From 1024px wide the back button and leaves sit in the window's top-left corner, Stickers and the sound toggle in the top-right, the board on the left and everything else in a 340px column on the right, with the number pad as 3 x 3 plus a full-width erase. On computers the keyboard plays too: arrows move, 1-9 place, Delete or 0 erases, Z undo.
+5. **Playing**: header (back, difficulty and timer, Stickers shortcut), status row (leaves, growth bar, squares left), board, Undo, number pad. Three mistakes allowed, shown as leaves. From 1024px wide the back button and leaves sit in the window's top-left corner, Stickers and the sound toggle in the top-right, the board on the left and everything else in a 340px column on the right, with the number pad as 3 x 3 plus a full-width erase. On computers the keyboard plays too: arrows move, 1-9 place, Delete or 0 erases, Z undo.
 6. **Puzzle solved**: flower in a pot, "New sticker" card when one was earned, stat chips, "Plant it in my garden" and "Play another".
 7. **Sticker book**: progress, three-column grid of all 14 stickers (unearned faded), and a detail sheet on tap with how it was earned or how to earn it.
 

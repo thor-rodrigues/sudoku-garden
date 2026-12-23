@@ -3,15 +3,6 @@
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import {
-  AlertDialog,
-  AlertDialogBackdrop,
-  AlertDialogClose,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@ui-sdk/react/alert-dialog";
 import { Progress, ProgressIndicator, ProgressTrack } from "@ui-sdk/react/progress";
 import {
   MAX_MISTAKES,
@@ -78,7 +69,6 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
     if (over) return;
     function onKey(e: KeyboardEvent) {
       if (e.altKey || ((e.metaKey || e.ctrlKey) && e.key !== "z")) return;
-      if (e.target instanceof Element && e.target.closest("[role=alertdialog]")) return;
       const row = Math.floor(selected / 9), col = selected % 9;
       const key = e.key.toLowerCase();
       if (key.startsWith("arrow")) {
@@ -214,33 +204,9 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
         </section>
       ) : (
         <>
-          <div className="grid grid-cols-2 gap-2.5 lg:col-start-2">
-            <AlertDialog>
-              <AlertDialogTrigger className="press-md min-h-11 rounded-control bg-coral-soft text-tool font-extrabold text-ink">Give up</AlertDialogTrigger>
-              <AlertDialogBackdrop className="fixed inset-0 bg-scrim" />
-              <AlertDialogContent className="fixed inset-x-0 top-auto bottom-0 m-0 flex w-full max-w-none flex-col items-center gap-3.5 rounded-t-panel border-t-2 border-ink bg-surface px-5 pt-3.5 pb-[max(34px,env(safe-area-inset-bottom))] text-center text-ink lg:inset-auto lg:top-1/2 lg:left-1/2 lg:max-w-md lg:-translate-1/2 lg:rounded-panel lg:border-2 lg:p-6">
-                <span aria-hidden="true" className="h-1.25 w-11 rounded-full bg-line-locked lg:hidden" />
-                <AlertDialogTitle className="font-display text-title font-semibold">Give up this puzzle?</AlertDialogTitle>
-                <AlertDialogDescription className="text-body text-ink-soft">
-                  Its flower won&apos;t bloom, and you&apos;ll get a fresh {difficultyNames[difficulty]} puzzle.
-                </AlertDialogDescription>
-                <div className="mt-1.5 flex w-full flex-col gap-3.5">
-                  <AlertDialogClose className="press-lg min-h-14 rounded-full bg-leaf font-display text-button-lg font-semibold text-on-leaf">
-                    Keep playing
-                  </AlertDialogClose>
-                  <AlertDialogClose
-                    action={() => save({ game: newGame(difficulty), seconds: 0 })}
-                    className="press-md min-h-13 rounded-full bg-coral-soft font-display text-button font-semibold text-ink"
-                  >
-                    Yes, new puzzle
-                  </AlertDialogClose>
-                </div>
-              </AlertDialogContent>
-            </AlertDialog>
-            <button type="button" onClick={() => update(undo(game))} className="press-md min-h-11 rounded-control bg-lilac-pale text-tool font-extrabold">
-              Undo
-            </button>
-          </div>
+          <button type="button" onClick={() => update(undo(game))} className="press-md min-h-11 rounded-control bg-lilac-pale text-tool font-extrabold lg:col-start-2">
+            Undo
+          </button>
 
           <div className="grid grid-cols-5 gap-2.5 lg:col-start-2 lg:grid-cols-3">
             {digits.map((d) => {
