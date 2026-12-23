@@ -5,7 +5,7 @@ import { newGame } from "@/lib/game";
 import { save, useProgress } from "@/lib/store";
 import { difficulties, difficultyNames, type Difficulty } from "@/lib/sudoku";
 
-const levels: Record<Difficulty, { level: string; mood: string; fill: string; art: string }> = {
+export const levels: Record<Difficulty, { level: string; mood: string; fill: string; art: string }> = {
   seedling: { level: "Easy", mood: "a gentle warm-up", fill: "bg-leaf-pale", art: "/art/seedling.svg" },
   sprout: { level: "Medium", mood: "a cozy challenge", fill: "bg-sun-pale", art: "/art/sprout.svg" },
   bud: { level: "Hard", mood: "for focused evenings", fill: "bg-petal-pale", art: "/art/bud.svg" },

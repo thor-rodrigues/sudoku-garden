@@ -123,12 +123,13 @@ Built in the design system with live previews: Button, IconButton, ActionCard, D
 ## Screens and flow (Version 1)
 
 0. **Title screen** (`/`): Ines waving, the name, the sun, a row of flowers and one Start button. Any key also starts on desktop, where "or press any key" shows. Home lives at `/garden`.
-1. **Home, no puzzle in progress**: "Start a new game" action card, garden card, sticker strip. Start goes straight to difficulty.
-2. **Home, puzzle in progress**: "Continue puzzle" action card, "Start a new game" secondary button, garden card, sticker strip.
+1. **Home, no puzzle in progress**: "Start a new game" action card, "Statistics" button, garden card, sticker strip. Start goes straight to difficulty.
+2. **Home, puzzle in progress**: "Continue puzzle" action card, "Start a new game" and "Statistics" secondary buttons, each on its own line, garden card, sticker strip.
 3. **Start a new game?**: bottom sheet over Home, only when a puzzle is in progress. "Keep playing" (primary) or "Yes, start fresh" (destructive).
 4. **What will you plant?**: Seedling, Sprout, Bud, Bloom. Bloom is locked until the player wins a Bud game.
 5. **Playing**: header (back, difficulty and timer, Stickers shortcut), status row (leaves, growth bar, squares left), board, Undo, number pad. On touch, sliding a finger over the board moves the selection until it lifts, with a small magnifier above the finger (hidden for the first 150ms, so quick taps don't flash it). Three mistakes allowed, shown as leaves. A wrong number shakes, stays red for 1 second, then fades out over 0.4 seconds, leaving a normal empty cell; the lost leaf stays lost, and the third mistake stays on the board. From 1024px wide the back button and leaves sit in the window's top-left corner, Stickers and the sound toggle in the top-right, the board on the left and everything else in a 340px column on the right, with the number pad as 3 x 3 plus a full-width erase. On computers the keyboard plays too: arrows move, 1-9 place, Delete or 0 erases, Z undo.
 6. **Puzzle solved**: flower in a pot, "New sticker" card when one was earned, stat chips, "Plant it in my garden" and "Play another".
 7. **Sticker book**: progress, three-column grid of all 14 stickers (unearned faded), and a detail sheet on tap with how it was earned or how to earn it.
+8. **Statistics** (`/statistics`): opened from its button on Home. Puzzles played (counted from the first move) and solved, fastest, slowest and average time, puzzles without a mistake, current and longest streak, and wins with best time per level. Never show losses or a win rate.
 
 The garden growth idea is parked; Home only shows a static garden card for now.

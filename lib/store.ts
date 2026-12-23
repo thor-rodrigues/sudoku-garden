@@ -1,6 +1,6 @@
 import { useMemo, useSyncExternalStore } from "react";
 import type { Game } from "./game";
-import { applyWin, emptyProgress, type Progress, type Win } from "./stickers";
+import { applyWin, emptyProgress, totalWins, type Progress, type Win } from "./stickers";
 
 export type Saved = { game: Game; seconds: number };
 
@@ -32,8 +32,11 @@ function useStored(key: string) {
   return useSyncExternalStore(subscribe, () => raw(key), () => null);
 }
 
-// Progress saved before stickers existed has only `wins`.
-const parseProgress = (value: string | null): Progress => ({ ...emptyProgress, ...JSON.parse(value ?? "{}") });
+// Progress saved by older versions lacks the newer fields; those players have played at least the puzzles they won.
+function parseProgress(value: string | null): Progress {
+  const progress: Progress = { ...emptyProgress, ...JSON.parse(value ?? "{}") };
+  return { ...progress, played: Math.max(progress.played, totalWins(progress)) };
+}
 
 export const save = (saved: Saved | null) => write("saved-game", saved);
 
@@ -58,4 +61,7 @@ export function recordWin(win: Win) {
   return earned;
 }
 
-export const flowers = (progress: Progress) => Object.values(progress.wins).reduce((a, b) => a + b, 0);
+export function recordPlay() {
+  const progress = parseProgress(raw("progress"));
+  write("progress", { ...progress, played: progress.played + 1 });
+}

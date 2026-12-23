@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { applyWin, emptyProgress, stickers, type Win } from "./stickers";
+import { applyWin, currentStreak, emptyProgress, longestStreak, stickers, type Win } from "./stickers";
 
 const at = (day: number, hour = 14) => new Date(2026, 11, day, hour);
 const win = (over: Partial<Win> = {}): Win => ({ difficulty: "seedling", at: at(10), seconds: 300, mistakes: 1, ...over });
@@ -67,4 +67,18 @@ test("a quick win earns the bunny and a weekend win earns the cat", () => {
   expect(applyWin(emptyProgress, win({ seconds: 299 })).earned).toContain("bunny-hop");
   expect(applyWin(emptyProgress, win({ at: at(12) })).earned).toContain("cozy-cat");
   expect(applyWin(emptyProgress, win()).earned).not.toContain("cozy-cat");
+});
+
+test("each win keeps its level, time and mistakes", () => {
+  const p = applyWin({ ...emptyProgress, played: 4 }, win({ seconds: 200 })).progress;
+  expect(p.runs).toEqual([{ difficulty: "seedling", seconds: 200, mistakes: 1 }]);
+  expect(p.played).toBe(4);
+});
+
+test("the longest streak outlives a gap", () => {
+  let p = emptyProgress;
+  for (const day of [1, 2, 3, 6]) p = applyWin(p, win({ at: at(day) })).progress;
+  expect(longestStreak(p.days)).toBe(3);
+  expect(currentStreak(p.days, at(6))).toBe(1);
+  expect(longestStreak({})).toBe(0);
 });

@@ -20,7 +20,7 @@ import {
   type Game as GameState,
 } from "@/lib/game";
 import { playSound, type Sound } from "@/lib/music";
-import { recordWin, save, useSaved, type Saved } from "@/lib/store";
+import { recordPlay, recordWin, save, useSaved, type Saved } from "@/lib/store";
 import { difficultyNames, type Difficulty } from "@/lib/sudoku";
 import SoundToggle from "../../sound-toggle";
 import StickerArt from "../../sticker-art";
@@ -100,7 +100,9 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
 
   function update(next: GameState) {
     if (next === game) return;
-    setGame(next);
+    // A puzzle counts as played from its first move, so opening one by accident doesn't.
+    if (!game.counted) recordPlay();
+    setGame({ ...next, counted: true });
     const sound = soundFor(game, next);
     if (sound) playSound(sound);
     // Animate `translate` only: globals.css switches it off for reduced motion.

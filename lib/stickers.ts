@@ -4,11 +4,14 @@ export type Progress = {
   wins: Record<Difficulty, number>;
   days: Record<string, number>;
   stickers: Record<string, string>;
+  played: number;
+  runs: Run[];
 };
 
-export type Win = { difficulty: Difficulty; at: Date; seconds: number; mistakes: number };
+export type Run = { difficulty: Difficulty; seconds: number; mistakes: number };
+export type Win = Run & { at: Date };
 
-export const emptyProgress: Progress = { wins: { seedling: 0, sprout: 0, bud: 0, bloom: 0 }, days: {}, stickers: {} };
+export const emptyProgress: Progress = { wins: { seedling: 0, sprout: 0, bud: 0, bloom: 0 }, days: {}, stickers: {}, played: 0, runs: [] };
 
 export const dayKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
@@ -22,13 +25,16 @@ function streak(days: Record<string, number>, from: Date) {
   return n;
 }
 
-function currentStreak(days: Record<string, number>, now: Date) {
+export function currentStreak(days: Record<string, number>, now: Date) {
   const yesterday = new Date(now);
   yesterday.setDate(now.getDate() - 1);
   return streak(days, days[dayKey(now)] ? now : yesterday);
 }
 
-const totalWins = (p: Progress) => difficulties.reduce((n, d) => n + p.wins[d], 0);
+export const longestStreak = (days: Record<string, number>) =>
+  Math.max(0, ...Object.keys(days).map((day) => streak(days, new Date(`${day}T12:00`))));
+
+export const totalWins = (p: Progress) => difficulties.reduce((n, d) => n + p.wins[d], 0);
 
 type Sticker = {
   id: string;
@@ -93,10 +99,13 @@ export const stickers: Sticker[] = [
 
 export function applyWin(before: Progress, win: Win) {
   const key = dayKey(win.at);
+  const { difficulty, seconds, mistakes } = win;
   const progress: Progress = {
+    ...before,
     wins: { ...before.wins, [win.difficulty]: before.wins[win.difficulty] + 1 },
     days: { ...before.days, [key]: (before.days[key] ?? 0) + 1 },
     stickers: { ...before.stickers },
+    runs: [...before.runs, { difficulty, seconds, mistakes }],
   };
   const earned = stickers.filter((s) => !progress.stickers[s.id] && s.earns(progress, win)).map((s) => s.id);
   for (const id of earned) progress.stickers[id] = key;

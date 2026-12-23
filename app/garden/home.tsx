@@ -12,8 +12,8 @@ import {
   AlertDialogTrigger,
 } from "@ui-sdk/react/alert-dialog";
 import { clock, isOver, squaresLeft } from "@/lib/game";
-import { flowers, save, useProgress, useSaved } from "@/lib/store";
-import { stickers } from "@/lib/stickers";
+import { save, useProgress, useSaved } from "@/lib/store";
+import { stickers, totalWins } from "@/lib/stickers";
 import { difficultyNames } from "@/lib/sudoku";
 import SoundToggle from "../sound-toggle";
 import StickerArt from "../sticker-art";
@@ -35,7 +35,7 @@ export default function Home() {
   const stored = useSaved();
   const saved = stored && !isOver(stored.game) ? stored : null;
   const progress = useProgress();
-  const count = flowers(progress);
+  const count = totalWins(progress);
   const shelf = [...stickers].sort((a, b) => Number(!progress.stickers[a.id]) - Number(!progress.stickers[b.id])).slice(0, 6);
   const collected = stickers.filter((s) => progress.stickers[s.id]).length;
 
@@ -106,6 +106,9 @@ export default function Home() {
             </AlertDialogContent>
           </AlertDialog>
         )}
+        <Link href="/statistics" className="press-md grid min-h-13 place-items-center rounded-full bg-sun-pale font-display text-button font-semibold text-ink">
+          Statistics
+        </Link>
       </div>
 
       <section aria-label="Your garden" className="mt-auto overflow-hidden lg:order-last lg:mt-0 lg:col-span-2 rounded-panel border-2 border-line bg-surface-raised">

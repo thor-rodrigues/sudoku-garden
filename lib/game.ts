@@ -9,6 +9,7 @@ export type Game = {
   values: Grid;
   mistakes: number;
   history: Grid[];
+  counted?: boolean;
 };
 
 export function newGame(difficulty: Difficulty): Game {
