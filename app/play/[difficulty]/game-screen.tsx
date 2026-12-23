@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { Progress, ProgressIndicator, ProgressTrack } from "@ui-sdk/react/progress";
 import {
   MAX_MISTAKES,
@@ -56,6 +56,8 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
   const [game, setGame] = useState(start.game);
   const [seconds, setSeconds] = useState(start.seconds);
   const [selected, setSelected] = useState(() => game.values.findIndex((v, i) => v !== game.solution[i]));
+  const [finger, setFinger] = useState<{ x: number; y: number } | null>(null);
+  const lastPointer = useRef("mouse");
   const selectedCell = useRef<HTMLButtonElement>(null);
   const over = isOver(game);
 
@@ -108,6 +110,15 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
       if (earned.length) setTimeout(() => playSound("sticker"), 900);
       router.replace(`/solved?d=${difficulty}&t=${seconds}&m=${next.mistakes}&s=${earned.join(",")}`);
     }
+  }
+
+  function slide(e: PointerEvent<HTMLElement>) {
+    if (e.pointerType === "mouse" || !e.isPrimary) return;
+    const board = e.currentTarget.getBoundingClientRect();
+    const frame = 6; // 2px border and 4px padding
+    const at = (offset: number, size: number) => Math.min(8, Math.max(0, Math.floor(((offset - frame) / (size - 2 * frame)) * 9)));
+    setSelected(at(e.clientY - board.top, board.height) * 9 + at(e.clientX - board.left, board.width));
+    setFinger({ x: e.clientX, y: e.clientY });
   }
 
   const value = game.values[selected];
@@ -179,7 +190,19 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
         <span className="text-meta font-extrabold text-leaf">{squaresLeft(game)} left</span>
       </div>
 
-      <div role="group" aria-label="Sudoku board" className="grid grid-cols-3 gap-1 rounded-tile border-2 border-ink bg-board-frame p-1 lg:col-start-1 lg:row-span-6 lg:row-start-1 lg:w-[min(100%,calc(100dvh-6.5rem))] lg:justify-self-end">
+      {finger && <Loupe game={game} selected={selected} finger={finger} />}
+      <div
+        role="group"
+        aria-label="Sudoku board"
+        onPointerDown={(e) => {
+          lastPointer.current = e.pointerType;
+          slide(e);
+        }}
+        onPointerMove={slide}
+        onPointerUp={() => setFinger(null)}
+        onPointerCancel={() => setFinger(null)}
+        className="grid touch-pinch-zoom grid-cols-3 gap-1 rounded-tile border-2 border-ink bg-board-frame p-1 lg:col-start-1 lg:row-span-6 lg:row-start-1 lg:w-[min(100%,calc(100dvh-6.5rem))] lg:justify-self-end"
+      >
         {digits.map((b) => (
           <div key={b} className="grid grid-cols-3 gap-px overflow-hidden rounded-cell bg-board-gap [&>:nth-child(1)]:rounded-tl-cell [&>:nth-child(3)]:rounded-tr-cell [&>:nth-child(7)]:rounded-bl-cell [&>:nth-child(9)]:rounded-br-cell">
             {digits.map((c) => {
@@ -192,13 +215,17 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
                   type="button"
                   aria-label={`Row ${Math.floor(i / 9) + 1}, column ${(i % 9) + 1}, ${v || "empty"}`}
                   aria-pressed={i === selected}
-                  onClick={() => setSelected(i)}
+                  onClick={(e) => {
+                    // After a slide the browser clicks the cell where the finger landed, not where it lifted.
+                    if (e.detail && lastPointer.current !== "mouse") return;
+                    setSelected(i);
+                  }}
                   className={`relative aspect-square cursor-pointer font-display text-digit-cell hover:brightness-95 active:brightness-90 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ink focus-visible:ring-inset lg:text-title ${cellClass(i)}`}
                 >
                   {isWrong(game, i) ? (
                     <span
                       key={game.mistakes}
-                      className={`absolute inset-0 grid place-items-center rounded-[inherit] bg-cell-wrong font-semibold text-digit-wrong ${i === selected ? "ring-2 ring-ink ring-inset" : ""} ${over ? "" : "animate-fade-mistake"}`}
+                      className={`pointer-events-none absolute inset-0 grid place-items-center rounded-[inherit] bg-cell-wrong font-semibold text-digit-wrong ${i === selected ? "ring-2 ring-ink ring-inset" : ""} ${over ? "" : "animate-fade-mistake"}`}
                     >
                       {v}
                     </span>
@@ -268,5 +295,29 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
         </>
       )}
     </main>
+  );
+}
+
+function Loupe({ game, selected, finger }: { game: GameState; selected: number; finger: { x: number; y: number } }) {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed z-10 grid animate-appear grid-cols-3 gap-px overflow-hidden rounded-control border-2 border-ink bg-board-gap"
+      style={{ left: `clamp(4px, ${finger.x - 45}px, calc(100vw - 94px))`, top: Math.max(4, finger.y - 124) }}
+    >
+      {digits.map((d) => {
+        const row = Math.floor(selected / 9) + Math.floor((d - 1) / 3) - 1;
+        const col = (selected % 9) + ((d - 1) % 3) - 1;
+        const inside = row >= 0 && row < 9 && col >= 0 && col < 9;
+        return (
+          <span
+            key={d}
+            className={`grid size-7 place-items-center font-display text-label font-semibold ${inside ? "bg-surface-raised" : "bg-board-frame"} ${d === 5 ? "ring-3 ring-leaf ring-inset" : ""}`}
+          >
+            {(inside && game.values[row * 9 + col]) || ""}
+          </span>
+        );
+      })}
+    </div>
   );
 }
