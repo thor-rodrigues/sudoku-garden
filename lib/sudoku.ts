@@ -75,10 +75,10 @@ function solvesWithSingles(puzzle: Grid, hidden: boolean) {
 }
 
 export const levels: Record<Difficulty, { givens: number; fits: (p: Grid) => boolean }> = {
-  seedling: { givens: 46, fits: (p) => solvesWithSingles(p, false) },
-  sprout: { givens: 38, fits: (p) => solvesWithSingles(p, false) },
-  bud: { givens: 32, fits: (p) => solvesWithSingles(p, true) },
-  bloom: { givens: 27, fits: (p) => solvesWithSingles(p, true) && !solvesWithSingles(p, false) },
+  seedling: { givens: 38, fits: (p) => solvesWithSingles(p, false) },
+  sprout: { givens: 32, fits: (p) => solvesWithSingles(p, true) },
+  bud: { givens: 27, fits: (p) => solvesWithSingles(p, true) && !solvesWithSingles(p, false) },
+  bloom: { givens: 24, fits: (p) => !solvesWithSingles(p, true) },
 };
 
 export function generate(difficulty: Difficulty) {
