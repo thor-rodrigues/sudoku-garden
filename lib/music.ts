@@ -48,7 +48,7 @@ export function setMusic(on: boolean) {
 
 export const useMusicOn = () => useSyncExternalStore(subscribe, musicOn, () => true);
 
-const sounds = ["tap", "place", "mistake", "erase", "complete", "solved", "lost", "sticker"] as const;
+const sounds = ["tap", "start", "place", "mistake", "erase", "complete", "solved", "lost", "sticker"] as const;
 export type Sound = (typeof sounds)[number];
 
 // Decoded ahead of time and played with Web Audio: an <audio> element starts with a noticeable delay.

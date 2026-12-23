@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { newGame } from "@/lib/game";
+import { playSound } from "@/lib/music";
 import { save, useProgress } from "@/lib/store";
 import { difficulties, difficultyNames, type Difficulty } from "@/lib/sudoku";
 
@@ -51,7 +52,16 @@ export default function Picker() {
               </svg>
             </div>
           ) : (
-            <Link key={d} href={`/play/${d}`} onClick={() => save({ game: newGame(d), seconds: 0 })} className={`press-lg flex items-center gap-3.5 rounded-card px-4 py-3.5 text-ink lg:py-6 ${fill}`}>
+            <Link
+              key={d}
+              href={`/play/${d}`}
+              data-no-tap-sound
+              onClick={() => {
+                playSound("start");
+                save({ game: newGame(d), seconds: 0 });
+              }}
+              className={`press-lg flex items-center gap-3.5 rounded-card px-4 py-3.5 text-ink lg:py-6 ${fill}`}
+            >
               {content}
             </Link>
           );

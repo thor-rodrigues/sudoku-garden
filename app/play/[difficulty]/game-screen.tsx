@@ -249,7 +249,11 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
           <div className="flex w-full flex-col gap-3.5">
             <button
               type="button"
-              onClick={() => save({ game: newGame(difficulty), seconds: 0 })}
+              data-no-tap-sound
+              onClick={() => {
+                playSound("start");
+                save({ game: newGame(difficulty), seconds: 0 });
+              }}
               className="press-lg min-h-14 rounded-full bg-leaf font-display text-button-lg font-semibold text-on-leaf"
             >
               Try a new puzzle
