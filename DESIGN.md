@@ -37,8 +37,7 @@ Use these as CSS custom properties (and Tailwind theme values). Never hard-code 
 | `on-leaf` | `#FFFFFF` | Text on `leaf` |
 | `cell-peer` | `#F1F6E8` | Row, column and box of the selected cell |
 | `cell-match` | `#CFE3B4` | Cells with the selected digit |
-| `cell-selected` | `#F9CFDB` | Selected cell |
-| `cell-wrong` | `#C93A2B` | Background of a cell holding a wrong digit, whatever else is highlighted; strong so it can't pass for `cell-selected` |
+| `cell-wrong` | `#C93A2B` | Background of a cell holding a wrong digit, whatever else is highlighted |
 | `digit-player` | `#2E5E2B` | Digits the player entered (deep green, never a red) |
 | `digit-wrong` | `#FFFFFF` | Wrong digits, always on `cell-wrong`; a selected wrong cell adds a 2px inset `ink` ring |
 | `petal` / `petal-pale` | `#E07A93` / `#F9D3DC` | Pink flowers / Bud card, Erase key, New badge |
@@ -84,6 +83,7 @@ Fredoka (display) and Nunito (body), both from Google Fonts (`next/font/google`)
 ## Rules
 
 - **Pressable** (buttons, keys, tools, action and difficulty cards, icon buttons): 2px `ink` border and a press shadow (`press-lg` for big actions, `press-md` for the rest). On press, translate by the shadow offset and remove the shadow. On devices with a mouse, hover lifts the element 1px up and left and grows the shadow by 1px. Board cells, which have no shadow, darken slightly on hover and press. Use the `press-md` and `press-lg` utilities in `globals.css` rather than writing these states by hand.
+- **Selected cell**: `surface-raised` with a 3px inset `leaf` ring, never pink or red, which read as a mistake. A selected wrong cell keeps its `ink` ring.
 - **Not pressable** (content cards, chips, board cells): no shadow; cards use a 2px `line` border.
 - **Locked**: `surface-locked`, dashed `line-locked` border, no shadow, faded art, and text saying how to unlock it.
 - One primary (`leaf`) button per screen. The destructive `coral-soft` button is never primary; in a confirmation the safe choice is primary and sits on top.

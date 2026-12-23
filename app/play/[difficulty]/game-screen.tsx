@@ -116,7 +116,7 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
   function cellClass(i: number) {
     const peer = i !== selected && (i % 9 === selected % 9 || Math.floor(i / 9) === Math.floor(selected / 9) || box(i) === box(selected));
     const background =
-      i === selected ? "bg-cell-selected" : value && game.values[i] === value && !isWrong(game, i) ? "bg-cell-match" : peer ? "bg-cell-peer" : "bg-surface-raised";
+      i === selected ? "bg-surface-raised ring-3 ring-leaf ring-inset" : value && game.values[i] === value && !isWrong(game, i) ? "bg-cell-match" : peer ? "bg-cell-peer" : "bg-surface-raised";
     return `${background} ${game.puzzle[i] ? "text-ink font-semibold" : "text-digit-player font-medium"}`;
   }
 
@@ -181,7 +181,7 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
 
       <div role="group" aria-label="Sudoku board" className="grid grid-cols-3 gap-1 rounded-tile border-2 border-ink bg-board-frame p-1 lg:col-start-1 lg:row-span-6 lg:row-start-1 lg:w-[min(100%,calc(100dvh-6.5rem))] lg:justify-self-end">
         {digits.map((b) => (
-          <div key={b} className="grid grid-cols-3 gap-px overflow-hidden rounded-cell bg-board-gap">
+          <div key={b} className="grid grid-cols-3 gap-px overflow-hidden rounded-cell bg-board-gap [&>:nth-child(1)]:rounded-tl-cell [&>:nth-child(3)]:rounded-tr-cell [&>:nth-child(7)]:rounded-bl-cell [&>:nth-child(9)]:rounded-br-cell">
             {digits.map((c) => {
               const i = Math.floor((b - 1) / 3) * 27 + ((b - 1) % 3) * 3 + Math.floor((c - 1) / 3) * 9 + ((c - 1) % 3);
               const v = game.values[i];
@@ -198,7 +198,7 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
                   {isWrong(game, i) ? (
                     <span
                       key={game.mistakes}
-                      className={`absolute inset-0 grid place-items-center bg-cell-wrong font-semibold text-digit-wrong ${i === selected ? "ring-2 ring-ink ring-inset" : ""} ${over ? "" : "animate-fade-mistake"}`}
+                      className={`absolute inset-0 grid place-items-center rounded-[inherit] bg-cell-wrong font-semibold text-digit-wrong ${i === selected ? "ring-2 ring-ink ring-inset" : ""} ${over ? "" : "animate-fade-mistake"}`}
                     >
                       {v}
                     </span>
