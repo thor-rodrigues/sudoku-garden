@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test";
+import { messages } from "./messages";
 import { applyWin, currentStreak, emptyProgress, longestStreak, stickers, type Win } from "./stickers";
 
 const at = (day: number, hour = 14) => new Date(2026, 11, day, hour);
@@ -44,7 +45,7 @@ test("a gap resets the streak", () => {
   let p = emptyProgress;
   for (const day of [1, 2, 4]) p = applyWin(p, win({ at: at(day) })).progress;
   expect(p.stickers["daily-watering"]).toBeUndefined();
-  expect(stickers.find((s) => s.id === "daily-watering")!.progress!(p, at(4))).toBe("1 of 3 days so far");
+  expect(stickers.find((s) => s.id === "daily-watering")!.progress!(p, at(4), messages.en)).toBe("1 of 3 days so far");
 });
 
 test("time, level and clock stickers", () => {

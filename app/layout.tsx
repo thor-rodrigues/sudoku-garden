@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Fredoka, Nunito } from "next/font/google";
 import "./globals.css";
+import ClientOnly from "./client-only";
+import HtmlLang from "./html-lang";
 import Music from "./music";
 import TouchActive from "./touch-active";
 
@@ -24,6 +26,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
         <TouchActive />
         <Music />
+        <ClientOnly>
+          <HtmlLang />
+        </ClientOnly>
         {children}
       </body>
     </html>

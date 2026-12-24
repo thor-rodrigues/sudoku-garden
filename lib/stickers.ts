@@ -1,3 +1,4 @@
+import type { Messages, StickerId } from "./messages";
 import { difficulties, type Difficulty } from "./sudoku";
 
 export type Progress = {
@@ -37,64 +38,50 @@ export const longestStreak = (days: Record<string, number>) =>
 export const totalWins = (p: Progress) => difficulties.reduce((n, d) => n + p.wins[d], 0);
 
 type Sticker = {
-  id: string;
-  name: string;
-  how: string;
+  id: StickerId;
   earns: (p: Progress, w: Win) => boolean;
-  progress?: (p: Progress, now: Date) => string | null;
+  progress?: (p: Progress, now: Date, t: Messages) => string | null;
 };
 
 export const stickers: Sticker[] = [
-  { id: "with-love", name: "With love", how: "Solve your first puzzle", earns: () => true },
-  { id: "first-sprout", name: "First sprout", how: "Solve your first puzzle", earns: () => true },
+  { id: "with-love", earns: () => true },
+  { id: "first-sprout", earns: () => true },
   {
     id: "busy-bee",
-    name: "Busy bee",
-    how: "Solve 3 puzzles in one day",
     earns: (p, w) => p.days[dayKey(w.at)] >= 3,
-    progress: (p, now) => `${p.days[dayKey(now)] ?? 0} of 3 today`,
+    progress: (p, now, t) => t.hints.today(p.days[dayKey(now)] ?? 0, 3),
   },
-  { id: "ladybug-luck", name: "Ladybug luck", how: "Solve a puzzle without a mistake", earns: (_, w) => w.mistakes === 0 },
-  { id: "slow-and-steady", name: "Tea break", how: "Keep going past 30 minutes", earns: (_, w) => w.seconds >= 30 * 60 },
+  { id: "ladybug-luck", earns: (_, w) => w.mistakes === 0 },
+  { id: "slow-and-steady", earns: (_, w) => w.seconds >= 30 * 60 },
   {
     id: "daily-watering",
-    name: "Daily watering",
-    how: "Solve puzzles 3 days in a row",
     earns: (p, w) => streak(p.days, w.at) >= 3,
-    progress: (p, now) => `${currentStreak(p.days, now)} of 3 days so far`,
+    progress: (p, now, t) => t.hints.streak(currentStreak(p.days, now), 3),
   },
   {
     id: "sunflower",
-    name: "Sunflower",
-    how: "Solve puzzles 7 days in a row",
     earns: (p, w) => streak(p.days, w.at) >= 7,
-    progress: (p, now) => `${currentStreak(p.days, now)} of 7 days so far`,
+    progress: (p, now, t) => t.hints.streak(currentStreak(p.days, now), 7),
   },
   {
     id: "rainbow",
-    name: "Rainbow",
-    how: "Solve a puzzle at every level",
     earns: (p) => difficulties.every((d) => p.wins[d] > 0),
-    progress: (p) => `${difficulties.filter((d) => p.wins[d] > 0).length} of 4 levels`,
+    progress: (p, _, t) => t.hints.levels(difficulties.filter((d) => p.wins[d] > 0).length, 4),
   },
   {
     id: "mushroom",
-    name: "Mushroom",
-    how: "Solve a Bloom puzzle",
     earns: (_, w) => w.difficulty === "bloom",
-    progress: (p) => (p.wins.bud ? null : "Bloom unlocks after a Bud win"),
+    progress: (p, _, t) => (p.wins.bud ? null : t.hints.bloom),
   },
-  { id: "early-bird", name: "Early bird", how: "Solve a puzzle between 4 and 8 am", earns: (_, w) => w.at.getHours() >= 4 && w.at.getHours() < 8 },
-  { id: "night-owl", name: "Night owl", how: "Solve a puzzle after midnight", earns: (_, w) => w.at.getHours() < 4 },
+  { id: "early-bird", earns: (_, w) => w.at.getHours() >= 4 && w.at.getHours() < 8 },
+  { id: "night-owl", earns: (_, w) => w.at.getHours() < 4 },
   {
     id: "happy-cow",
-    name: "Happy cow",
-    how: "Solve 10 puzzles",
     earns: (p) => totalWins(p) >= 10,
-    progress: (p) => `${totalWins(p)} of 10 puzzles`,
+    progress: (p, _, t) => t.hints.puzzles(totalWins(p), 10),
   },
-  { id: "bunny-hop", name: "Bunny hop", how: "Solve a puzzle in under 5 minutes", earns: (_, w) => w.seconds < 5 * 60 },
-  { id: "cozy-cat", name: "Cozy cat", how: "Solve a puzzle on a weekend", earns: (_, w) => w.at.getDay() % 6 === 0 },
+  { id: "bunny-hop", earns: (_, w) => w.seconds < 5 * 60 },
+  { id: "cozy-cat", earns: (_, w) => w.at.getDay() % 6 === 0 },
 ];
 
 export function applyWin(before: Progress, win: Win) {

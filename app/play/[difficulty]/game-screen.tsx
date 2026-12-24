@@ -20,8 +20,8 @@ import {
   type Game as GameState,
 } from "@/lib/game";
 import { playSound, type Sound } from "@/lib/music";
-import { recordPlay, recordWin, save, useSaved, type Saved } from "@/lib/store";
-import { difficultyNames, type Difficulty } from "@/lib/sudoku";
+import { recordPlay, recordWin, save, useMessages, useSaved, type Saved } from "@/lib/store";
+import { difficulties, type Difficulty } from "@/lib/sudoku";
 import SoundToggle from "../../sound-toggle";
 import StickerArt from "../../sticker-art";
 
@@ -44,13 +44,14 @@ export default function GameScreen() {
   const { difficulty } = useParams<{ difficulty: Difficulty }>();
   const saved = useSaved();
   // Not notFound(): this also runs while navigating away, and Next's 404 styles would stay behind.
-  if (!(difficulty in difficultyNames)) return null;
+  if (!difficulties.includes(difficulty)) return null;
   const mine = saved?.game.difficulty === difficulty ? saved : null;
   // Keyed by the saved puzzle so a screen Next kept alive restarts when another game is planted.
   return <Game key={mine ? mine.game.puzzle.join("") : "new"} difficulty={difficulty} saved={mine} />;
 }
 
 function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | null }) {
+  const t = useMessages();
   const router = useRouter();
   const [start] = useState(() => (saved && !isOver(saved.game) ? saved : { game: newGame(difficulty), seconds: 0 }));
   const [game, setGame] = useState(start.game);
@@ -134,7 +135,7 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
   }
 
   const back = (
-    <Link href="/garden" aria-label="Back to garden" className="press-md grid size-11 place-items-center rounded-full bg-surface-raised text-ink">
+    <Link href="/garden" aria-label={t.backToGarden} className="press-md grid size-11 place-items-center rounded-full bg-surface-raised text-ink">
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
         <path d="M15 5 L8 12 L15 19" />
       </svg>
@@ -143,11 +144,11 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
   const stickersLink = (
     <Link href="/stickers" className="press-md flex h-11 items-center gap-1.5 rounded-full bg-sun-pale pr-3 pl-1.5 font-display text-label font-semibold text-ink">
       <StickerArt id="ladybug-luck" earned size={30} tilt={-8} />
-      Stickers
+      {t.stickersLink}
     </Link>
   );
   const leaves = (
-    <div role="img" aria-label={`${MAX_MISTAKES - game.mistakes} of ${MAX_MISTAKES} leaves left`} className="flex gap-0.5">
+    <div role="img" aria-label={t.leavesLeft(MAX_MISTAKES - game.mistakes, MAX_MISTAKES)} className="flex gap-0.5">
       {Array.from({ length: MAX_MISTAKES }, (_, i) => (
         <span key={i} className="relative">
           <img src="/art/leaf.webp" alt="" className="h-6 w-auto opacity-40 grayscale lg:h-8" />
@@ -176,7 +177,7 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
       <header className="flex items-center gap-3 lg:col-start-2">
         <div className="lg:hidden">{back}</div>
         <div className="flex flex-col">
-          <h1 className="font-display text-section font-semibold">{difficultyNames[difficulty]}</h1>
+          <h1 className="font-display text-section font-semibold">{t.difficulties[difficulty]}</h1>
           <span className="text-meta text-ink-muted tabular-nums">{clock(seconds)}</span>
         </div>
         <div className="ml-auto lg:hidden">{stickersLink}</div>
@@ -184,18 +185,18 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
 
       <div className="flex items-center gap-2.5 lg:col-start-2">
         <div className="lg:hidden">{leaves}</div>
-        <Progress value={filled} max={81} aria-label="Flower growth" className="flex-1">
+        <Progress value={filled} max={81} aria-label={t.growth} className="flex-1">
           <ProgressTrack className="h-3 overflow-hidden rounded-full bg-line">
             <ProgressIndicator className="h-full rounded-full bg-leaf-light transition-[width]" />
           </ProgressTrack>
         </Progress>
-        <span className="text-meta font-extrabold text-leaf">{squaresLeft(game)} left</span>
+        <span className="text-meta font-extrabold text-leaf">{t.left(squaresLeft(game))}</span>
       </div>
 
       {finger && <Loupe game={game} selected={selected} finger={finger} />}
       <div
         role="group"
-        aria-label="Sudoku board"
+        aria-label={t.board}
         data-no-tap-sound
         onPointerDown={(e) => {
           lastPointer.current = e.pointerType;
@@ -216,7 +217,7 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
                   key={i}
                   ref={i === selected ? selectedCell : undefined}
                   type="button"
-                  aria-label={`Row ${Math.floor(i / 9) + 1}, column ${(i % 9) + 1}, ${v || "empty"}`}
+                  aria-label={t.cell(Math.floor(i / 9) + 1, (i % 9) + 1, v)}
                   aria-pressed={i === selected}
                   onClick={(e) => {
                     // After a slide the browser clicks the cell where the finger landed, not where it lifted.
@@ -244,8 +245,8 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
 
       {over ? (
         <section hidden={isSolved(game)} className="mt-1 flex lg:col-start-2 flex-col items-center gap-3.5 text-center">
-          <h2 className="font-display text-headline font-semibold">Out of leaves</h2>
-          <p className="text-body text-ink-muted">This puzzle wilted. Plant a fresh one?</p>
+          <h2 className="font-display text-headline font-semibold">{t.outOfLeaves}</h2>
+          <p className="text-body text-ink-muted">{t.wilted}</p>
           <div className="flex w-full flex-col gap-3.5">
             <button
               type="button"
@@ -256,17 +257,17 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
               }}
               className="press-lg min-h-14 rounded-full bg-leaf font-display text-button-lg font-semibold text-on-leaf"
             >
-              Try a new puzzle
+              {t.tryNew}
             </button>
             <Link href="/garden" className="press-md grid min-h-13 place-items-center rounded-full bg-surface-raised font-display text-button font-semibold">
-              Back to my garden
+              {t.backToMyGarden}
             </Link>
           </div>
         </section>
       ) : (
         <>
           <button type="button" data-no-tap-sound onClick={() => update(undo(game))} className="press-md min-h-11 rounded-control bg-lilac-pale text-tool font-extrabold lg:col-start-2">
-            Undo
+            {t.undo}
           </button>
 
           <div data-no-tap-sound className="grid grid-cols-5 gap-2.5 lg:col-start-2 lg:grid-cols-3">
@@ -276,28 +277,28 @@ function Game({ difficulty, saved }: { difficulty: Difficulty; saved: Saved | nu
                 <button
                   key={d}
                   type="button"
-                  aria-label={`Place ${d}`}
+                  aria-label={t.place(d)}
                   onClick={() => update(place(game, selected, d))}
                   className={`press-md flex h-13 flex-col items-center justify-center rounded-control bg-surface-raised ${left ? "" : "opacity-45"}`}
                 >
                   <span className="font-display text-digit-key font-semibold">{d}</span>
-                  <span className="text-micro font-extrabold text-ink-soft">{left ? `${left} left` : "done"}</span>
+                  <span className="text-micro font-extrabold text-ink-soft">{left ? t.left(left) : t.done}</span>
                 </button>
               );
             })}
             <button
               type="button"
-              aria-label="Erase"
+              aria-label={t.erase}
               onClick={() => update(erase(game, selected))}
               className="press-md flex h-13 flex-col items-center justify-center rounded-control bg-petal-pale lg:col-span-3"
             >
               <span className="font-display text-digit-key font-semibold">×</span>
-              <span className="text-micro font-extrabold text-ink-soft">erase</span>
+              <span className="text-micro font-extrabold text-ink-soft">{t.erase}</span>
             </button>
           </div>
 
-          <p className="hidden text-center text-meta text-ink-muted lg:col-start-2 [@media(hover:hover)]:block">
-            Arrows move · 1–9 place · Delete erases · Z undo
+          <p className="hidden text-center text-balance text-meta text-ink-muted lg:col-start-2 [@media(hover:hover)]:block">
+            {t.keys}
           </p>
         </>
       )}

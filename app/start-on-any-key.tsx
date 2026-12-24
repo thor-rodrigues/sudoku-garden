@@ -11,6 +11,7 @@ export default function StartOnAnyKey({ href }: { href: string }) {
     function start(e: KeyboardEvent) {
       // Leave Tab and shortcuts alone so keyboard users can still reach the Start button.
       if (e.key === "Tab" || e.metaKey || e.ctrlKey || e.altKey || e.key === "Shift") return;
+      if (e.target instanceof HTMLSelectElement) return;
       playSound("tap");
       router.push(href);
     }

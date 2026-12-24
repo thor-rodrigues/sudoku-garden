@@ -101,6 +101,7 @@ Fredoka (display) and Nunito (body), both from Google Fonts (`next/font/google`)
 - Garden words for game ideas: plant a puzzle, a flower blooms, difficulties Seedling (easy), Sprout (medium), Bud (hard), Bloom (expert).
 - Buttons say what happens: "Continue puzzle", "Keep playing", "Yes, start fresh".
 - Warnings name what is lost; locked things say how to unlock them.
+- The game speaks English, German (informal "du") and Brazilian Portuguese. All text lives in `lib/messages.ts`; add every new string in all three.
 - No emoji. Join short facts with a middle dot: "Sprout · 04:12 · 38 left".
 
 ## Music
@@ -109,6 +110,10 @@ Fredoka (display) and Nunito (body), both from Google Fonts (`next/font/google`)
 - It starts on the first tap or key press (iPhones block sound before that), pauses when the app goes to the background, and resumes when it comes back.
 - The round Music switch sits top-left on the title screen and Home. Its on/off choice is saved on the device; music is on by default.
 - Sound effects live in `public/sfx/` as `tap` (any button or link; the board, Undo and number pad opt out with `data-no-tap-sound`), `start` (a new puzzle, instead of `tap`), `place`, `mistake`, `erase`, `complete` (a row, column or box finished), `solved`, `lost` (the third mistake, instead of `mistake`) and `sticker`, all `.m4a`. The current ones are generated placeholders the owner may replace. The same switch turns them off. A missing file is skipped silently.
+
+## Language
+
+- The language picker sits next to the Music switch on the title screen and Home: a native `<select>` styled as a pill, showing each language in its own name. The first visit follows the browser's language, falling back to English; a choice is saved on the device.
 
 ## Icons and illustration
 

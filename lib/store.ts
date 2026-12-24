@@ -1,5 +1,6 @@
 import { useMemo, useSyncExternalStore } from "react";
 import type { Game } from "./game";
+import { messages, pickLanguage, type Language } from "./messages";
 import { applyWin, emptyProgress, totalWins, type Progress, type Win } from "./stickers";
 
 export type Saved = { game: Game; seconds: number };
@@ -39,6 +40,15 @@ function parseProgress(value: string | null): Progress {
 }
 
 export const save = (saved: Saved | null) => write("saved-game", saved);
+
+export const setLanguage = (language: Language) => write("language", language);
+
+export function useLanguage(): Language {
+  const value = useStored("language");
+  return value ? JSON.parse(value) : pickLanguage(navigator.languages);
+}
+
+export const useMessages = () => messages[useLanguage()];
 
 export function useSaved(): Saved | null {
   const value = useStored("saved-game");
