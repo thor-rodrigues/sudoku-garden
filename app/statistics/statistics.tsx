@@ -6,6 +6,7 @@ import { useProgress } from "@/lib/store";
 import { currentStreak, longestStreak, totalWins, type Run } from "@/lib/stickers";
 import { difficulties, difficultyNames } from "@/lib/sudoku";
 import { levels } from "../new/picker";
+import Backup from "./backup";
 
 const days = (n: number) => `${n} ${n === 1 ? "day" : "days"}`;
 
@@ -68,6 +69,8 @@ export default function Statistics() {
           );
         })}
       </ul>
+
+      <Backup />
     </main>
   );
 }

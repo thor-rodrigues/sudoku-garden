@@ -130,6 +130,12 @@ Built in the design system with live previews: Button, IconButton, ActionCard, D
 5. **Playing**: header (back, difficulty and timer, Stickers shortcut), status row (leaves, growth bar, squares left), board, Undo, number pad. On touch, sliding a finger over the board moves the selection until it lifts, with a small magnifier above the finger (hidden for the first 150ms, so quick taps don't flash it). Three mistakes allowed, shown as leaves. A wrong number shakes, stays red for 1 second, then fades out over 0.4 seconds, leaving a normal empty cell; the lost leaf stays lost, and the third mistake stays on the board. From 1024px wide the back button and leaves sit in the window's top-left corner, Stickers and the sound toggle in the top-right, the board on the left and everything else in a 340px column on the right, with the number pad as 3 x 3 plus a full-width erase. On computers the keyboard plays too: arrows move, 1-9 place, Delete or 0 erases, Z undo.
 6. **Puzzle solved**: flower in a pot, "New sticker" card when one was earned, stat chips, "Plant it in my garden" and "Play another".
 7. **Sticker book**: progress, three-column grid of all 14 stickers (unearned faded), and a detail sheet on tap with how it was earned or how to earn it.
-8. **Statistics** (`/statistics`): opened from its button on Home. Puzzles played (counted from the first move) and solved, fastest, slowest and average time, puzzles without a mistake, current and longest streak, and wins with best time per level. Never show losses or a win rate.
+8. **Statistics** (`/statistics`): opened from its button on Home. Puzzles played (counted from the first move) and solved, fastest, slowest and average time, puzzles without a mistake, current and longest streak, and wins with best time per level. Never show losses or a win rate. "Keep my garden safe" at the bottom saves all progress to a text file and brings it back, asking first because it replaces the garden on the device.
+9. **Garden shop** (`/shop`): opened from the garden card on Home. The garden on top, then a grid of decorations by price. A tap opens a sheet to swap flowers for it or, once owned, to put it away or back in the garden.
 
-The garden growth idea is parked; Home only shows a static garden card for now.
+## Garden and shop
+
+- Every win is one flower to spend. Spending lowers only the flower count: wins, streaks, stickers and statistics never change.
+- Nothing in the shop expires, is random or can be lost.
+- Decorations, prices and positions are in `lib/shop.ts`. The owner draws the art; the SVGs in `public/decorations` are placeholders, and the cat and cow reuse the owner's sticker drawings.
+- The garden shows up to 14 flowers, fewer where a decoration stands.

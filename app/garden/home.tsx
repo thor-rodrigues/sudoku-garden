@@ -12,18 +12,13 @@ import {
   AlertDialogTrigger,
 } from "@ui-sdk/react/alert-dialog";
 import { clock, isOver, squaresLeft } from "@/lib/game";
+import { flowers } from "@/lib/shop";
 import { save, useProgress, useSaved } from "@/lib/store";
 import { stickers, totalWins } from "@/lib/stickers";
 import { difficultyNames } from "@/lib/sudoku";
 import SoundToggle from "../sound-toggle";
 import StickerArt from "../sticker-art";
-
-const blooms = ["bloom-coral", "bloom-yellow", "bloom-lilac", "bloom-pink", "bloom-blue", "bloom-daisy"];
-
-const spots = [
-  [10, 42], [24, 14], [38, 46], [52, 18], [66, 40], [80, 12], [93, 44],
-  [17, 30], [31, 8], [45, 32], [59, 6], [73, 28], [87, 34], [4, 10],
-];
+import Scene from "./scene";
 
 function greeting() {
   const hour = new Date().getHours();
@@ -35,7 +30,7 @@ export default function Home() {
   const stored = useSaved();
   const saved = stored && !isOver(stored.game) ? stored : null;
   const progress = useProgress();
-  const count = totalWins(progress);
+  const count = flowers(progress);
   const shelf = [...stickers].sort((a, b) => Number(!progress.stickers[a.id]) - Number(!progress.stickers[b.id])).slice(0, 6);
   const collected = stickers.filter((s) => progress.stickers[s.id]).length;
 
@@ -111,30 +106,19 @@ export default function Home() {
         </Link>
       </div>
 
-      <section aria-label="Your garden" className="mt-auto overflow-hidden lg:order-last lg:mt-0 lg:col-span-2 rounded-panel border-2 border-line bg-surface-raised">
-        <div className="flex items-baseline justify-between px-4 pt-4">
-          <h2 className="font-display text-section font-semibold">Your garden</h2>
-          <span className="text-meta text-ink-muted">
-            {count} {count === 1 ? "flower" : "flowers"}
+      <Link
+        href="/shop"
+        className="mt-auto overflow-hidden rounded-panel border-2 border-line bg-surface-raised text-ink hover:border-line-locked lg:order-last lg:col-span-2 lg:mt-0"
+      >
+        <span className="flex items-baseline justify-between px-4 pt-4">
+          <span className="font-display text-section font-semibold">Your garden</span>
+          <span className="text-meta font-extrabold text-leaf">
+            {count} {count === 1 ? "flower" : "flowers"} · Shop
           </span>
-        </div>
-        <div className="relative flex h-37.5 flex-col justify-between lg:h-56">
-          {count === 0 && (
-            <p className="px-4 pt-6 text-meta text-ink-muted">Your first flower blooms when you solve a puzzle.</p>
-          )}
-          <div className="relative mt-auto h-28 lg:h-44 bg-[url(/art/grass.webp)] bg-size-[auto_100%] bg-position-[left_bottom] bg-repeat-x">
-            {spots.slice(0, count).map(([x, y], i) => (
-              <img
-                key={x}
-                src={`/art/${blooms[i % blooms.length]}.webp`}
-                alt=""
-                className="absolute w-11 -translate-x-1/2 lg:w-16"
-                style={{ left: `${x}%`, bottom: `${y}%` }}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
+        </span>
+        {totalWins(progress) === 0 && <span className="block px-4 pt-2 text-meta text-ink-muted">Your first flower blooms when you solve a puzzle.</span>}
+        <Scene progress={progress} className="aspect-2/1 lg:aspect-4/1" />
+      </Link>
 
       <Link href="/stickers" className="flex flex-col gap-2.5 rounded-panel border-2 border-line bg-surface-raised px-4 py-3.5 text-ink hover:border-line-locked">
         <span className="flex items-baseline justify-between">

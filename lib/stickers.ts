@@ -6,12 +6,14 @@ export type Progress = {
   stickers: Record<string, string>;
   played: number;
   runs: Run[];
+  bought: Record<string, number>;
+  hidden: string[];
 };
 
 export type Run = { difficulty: Difficulty; seconds: number; mistakes: number };
 export type Win = Run & { at: Date };
 
-export const emptyProgress: Progress = { wins: { seedling: 0, sprout: 0, bud: 0, bloom: 0 }, days: {}, stickers: {}, played: 0, runs: [] };
+export const emptyProgress: Progress = { wins: { seedling: 0, sprout: 0, bud: 0, bloom: 0 }, days: {}, stickers: {}, played: 0, runs: [], bought: {}, hidden: [] };
 
 export const dayKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 

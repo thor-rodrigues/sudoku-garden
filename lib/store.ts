@@ -1,5 +1,6 @@
 import { useMemo, useSyncExternalStore } from "react";
 import type { Game } from "./game";
+import { buy, toggle } from "./shop";
 import { applyWin, emptyProgress, totalWins, type Progress, type Win } from "./stickers";
 
 export type Saved = { game: Game; seconds: number };
@@ -65,3 +66,9 @@ export function recordPlay() {
   const progress = parseProgress(raw("progress"));
   write("progress", { ...progress, played: progress.played + 1 });
 }
+
+export const buyDecoration = (id: string) => write("progress", buy(parseProgress(raw("progress")), id));
+
+export const toggleDecoration = (id: string) => write("progress", toggle(parseProgress(raw("progress")), id));
+
+export const restoreProgress = (progress: Progress) => write("progress", progress);
