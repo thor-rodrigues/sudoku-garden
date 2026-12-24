@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Fredoka, Nunito } from "next/font/google";
+import { Figtree, Gabarito } from "next/font/google";
 import "./globals.css";
 import Music from "./music";
 import TouchActive from "./touch-active";
 
-const fredoka = Fredoka({ subsets: ["latin"], variable: "--font-fredoka" });
-const nunito = Nunito({ subsets: ["latin"], variable: "--font-nunito" });
+const gabarito = Gabarito({ subsets: ["latin"], variable: "--font-gabarito" });
+const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
 
 export const metadata: Metadata = {
   title: "Ines' Sudoku Garden",
@@ -15,12 +15,12 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   viewportFit: "cover",
-  themeColor: "#fbf5e6",
+  themeColor: "#dde6ff",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${fredoka.variable} ${nunito.variable} h-full antialiased`}>
+    <html lang="en" className={`${gabarito.variable} ${figtree.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
         <TouchActive />
         <Music />

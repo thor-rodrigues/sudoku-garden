@@ -1,54 +1,46 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-display: var(--font-fredoka), Nunito, system-ui, sans-serif;
-  --font-body: var(--font-nunito), system-ui, sans-serif;
+  --font-display: var(--font-gabarito), var(--font-figtree), system-ui, sans-serif;
+  --font-body: var(--font-figtree), system-ui, sans-serif;
 }
 
 @theme {
-  --color-surface: #fbf5e6;
+  --color-surface: #dde6ff;
   --color-surface-raised: #ffffff;
-  --color-surface-locked: #f4eedf;
-  --color-ink: #2e3a28;
-  --color-ink-muted: #5e6b55;
-  --color-ink-soft: #4b5843;
-  --color-ink-locked: #6e6253;
-  --color-line: #eadfc4;
-  --color-line-locked: #c9b48f;
-  --color-board-gap: #e6dcc3;
-  --color-board-frame: #9cc47c;
-  --color-leaf: #3f7a3c;
-  --color-leaf-deep: #2e5e2b;
-  --color-leaf-light: #7db36a;
-  --color-leaf-pale: #dcebc9;
+  --color-surface-locked: rgb(255 255 255 / 0.5);
+  --color-ink: #0f2a80;
+  --color-ink-muted: #43528f;
+  --color-ink-soft: #33437f;
+  --color-ink-locked: #43528f;
+  --color-line: #ffffff;
+  --color-line-locked: #9fb0ea;
+  --color-board-gap: #cad6ff;
+  --color-board-frame: #3da873;
+  --color-leaf: #1b7a4c;
+  --color-leaf-deep: #17633e;
+  --color-leaf-light: #3da873;
+  --color-leaf-pale: #cfefdb;
   --color-on-leaf: #ffffff;
-  --color-cell-peer: #f1f6e8;
-  --color-cell-match: #cfe3b4;
-  --color-cell-wrong: #c93a2b;
-  --color-digit-player: #2e5e2b;
+  --color-cell-peer: #eef2ff;
+  --color-cell-match: #ffe08a;
+  --color-cell-wrong: #b2381a;
+  --color-digit-player: #17633e;
   --color-digit-wrong: #ffffff;
-  --color-petal: #e07a93;
-  --color-petal-pale: #f9d3dc;
-  --color-sun: #f4c35b;
-  --color-sun-pale: #fce3a6;
-  --color-lilac: #9c8fe0;
-  --color-lilac-pale: #dcd6f5;
-  --color-sky: #6fb3d9;
-  --color-sky-pale: #cfe6f3;
-  --color-marigold: #f2a65a;
-  --color-coral: #eb6f5c;
-  --color-coral-soft: #f28b7a;
-  --color-soil: #c9a77a;
-  --color-clay: #d98b5f;
-  --color-grass: #b5d396;
-  --color-scrim: rgb(46 58 40 / 0.5);
+  --color-petal-pale: #ffdcd0;
+  --color-sun: #ffc83d;
+  --color-sun-pale: #ffe08a;
+  --color-lilac-pale: #b9c9ff;
+  --color-sky-pale: #dde6ff;
+  --color-coral-soft: #ff8a6b;
+  --color-scrim: rgb(15 42 128 / 0.55);
 
-  --text-hero: 56px;
+  --text-hero: 68px;
   --text-hero--line-height: 0.95;
-  --text-hero--letter-spacing: -1px;
-  --text-display: 36px;
-  --text-display--line-height: 1.05;
-  --text-display--letter-spacing: -0.5px;
+  --text-hero--letter-spacing: -2px;
+  --text-display: 40px;
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -1px;
   --text-headline: 30px;
   --text-headline--line-height: 1.1;
   --text-title: 28px;
@@ -77,15 +69,11 @@
   --text-micro: 11px;
   --text-micro--line-height: 1.2;
 
-  --radius-cell: 12px;
+  --radius-cell: 10px;
   --radius-control: 16px;
-  --radius-tile: 20px;
-  --radius-card: 22px;
-  --radius-panel: 28px;
-
-  --shadow-press-sm: 2px 2px 0 var(--color-ink);
-  --shadow-press-md: 3px 3px 0 var(--color-ink);
-  --shadow-press-lg: 4px 4px 0 var(--color-ink);
+  --radius-tile: 24px;
+  --radius-card: 24px;
+  --radius-panel: 36px;
 
   --animate-appear: appear 100ms 150ms backwards;
   @keyframes appear {
@@ -102,45 +90,23 @@
   }
 }
 
-@utility press-md {
-  border: 2px solid var(--color-ink);
-  box-shadow: var(--shadow-press-md);
+@utility press {
   cursor: pointer;
-  transition: translate 80ms, box-shadow 80ms;
-  @media (hover: hover) {
-    &:not([data-pressed]):hover {
-      translate: -1px -1px;
-      box-shadow: 4px 4px 0 var(--color-ink);
-    }
-  }
-  &:active,
-  &:not([data-pressed]):active:hover {
-    translate: 3px 3px;
-    box-shadow: none;
-  }
-}
-
-@utility press-lg {
-  border: 2px solid var(--color-ink);
-  box-shadow: var(--shadow-press-lg);
-  cursor: pointer;
-  transition: translate 80ms, box-shadow 80ms;
+  transition: scale 80ms, filter 80ms;
   @media (hover: hover) {
     &:hover {
-      translate: -1px -1px;
-      box-shadow: 5px 5px 0 var(--color-ink);
+      filter: brightness(0.94);
     }
   }
-  &:active,
-  &:active:hover {
-    translate: 4px 4px;
-    box-shadow: none;
+  &:active {
+    scale: 0.96;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   * {
     translate: none !important;
+    scale: none !important;
   }
 }
 
@@ -155,11 +121,38 @@
   color-scheme: light;
 }
 
+/* Each screen fills the window with its own colour. Fixed inside the screen, because Next.js keeps hidden screens in the page and a colour on body would follow the wrong one. */
+[data-tone] {
+  &::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-surface);
+  }
+}
+
+[data-tone="cream"] {
+  --color-surface: #fff0cc;
+}
+
+[data-tone="sun"] {
+  --color-surface: #ffe08a;
+}
+
+[data-tone="blush"] {
+  --color-surface: #ffdcd0;
+}
+
+[data-tone="leaf"] {
+  --color-surface: #cfefdb;
+}
+
 body {
   background: var(--color-surface);
   color: var(--color-ink);
   font-family: var(--font-body);
-  font-weight: 700;
+  font-weight: 500;
   -webkit-tap-highlight-color: transparent;
   /* Stops long presses on the board from selecting digits or opening the iOS callout. */
   user-select: none;

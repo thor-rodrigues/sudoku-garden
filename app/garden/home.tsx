@@ -35,13 +35,12 @@ export default function Home() {
   const collected = stickers.filter((s) => progress.stickers[s.id]).length;
 
   return (
-    <main className="relative mx-auto flex w-full max-w-[430px] flex-1 flex-col gap-5 overflow-hidden px-5 pt-17 pb-8 lg:grid lg:max-w-[1000px] lg:grid-cols-2 lg:content-center lg:gap-x-8 lg:gap-y-6 lg:px-8">
-      <img src="/art/sun.webp" alt="" className="absolute top-2 right-4 size-26" />
-      <SoundToggle className="absolute top-3 left-5" />
+    <main data-tone="sky" className="relative mx-auto flex w-full max-w-[430px] flex-1 flex-col gap-5 overflow-hidden px-5 pt-8 pb-8 lg:grid lg:max-w-[1000px] lg:grid-cols-2 lg:content-center lg:gap-x-8 lg:gap-y-6 lg:px-8">
+      <SoundToggle className="absolute top-8 right-5 lg:right-8" />
 
       <header className="flex flex-col gap-0.5 lg:col-span-2">
         <p className="text-body text-ink-muted">{greeting()}, Ines</p>
-        <h1 className="font-display text-display font-semibold">
+        <h1 className="font-display text-display font-extrabold">
           Your Sudoku
           <br />
           Garden
@@ -50,9 +49,9 @@ export default function Home() {
 
       <div className="flex flex-col gap-3.5">
         {saved ? (
-          <Link href={`/play/${saved.game.difficulty}`} className="press-lg flex items-center gap-3.5 rounded-card bg-leaf px-4 py-3.5 text-on-leaf">
+          <Link href={`/play/${saved.game.difficulty}`} className="press flex items-center gap-3.5 rounded-card bg-leaf px-4 py-3.5 text-on-leaf">
             <span className="flex flex-1 flex-col gap-0.5">
-              <span className="font-display text-section font-semibold">Continue puzzle</span>
+              <span className="font-display text-section font-extrabold">Continue puzzle</span>
               <span className="text-meta">
                 {difficultyNames[saved.game.difficulty]} · {clock(saved.seconds)} · {squaresLeft(saved.game)} left
               </span>
@@ -60,9 +59,9 @@ export default function Home() {
             <PlayIcon />
           </Link>
         ) : (
-          <Link href="/new" className="press-lg flex items-center gap-3.5 rounded-card bg-leaf p-4 text-on-leaf">
+          <Link href="/new" className="press flex items-center gap-3.5 rounded-card bg-leaf p-4 text-on-leaf">
             <span className="flex flex-1 flex-col gap-0.5">
-              <span className="font-display text-section font-semibold">Start a new game</span>
+              <span className="font-display text-section font-extrabold">Start a new game</span>
               <span className="text-meta">Pick a difficulty and plant a puzzle</span>
             </span>
             <PlusIcon />
@@ -70,13 +69,13 @@ export default function Home() {
         )}
         {saved && (
           <AlertDialog>
-            <AlertDialogTrigger className="press-md min-h-13 rounded-full bg-surface-raised font-display text-button font-semibold text-ink">
+            <AlertDialogTrigger className="press min-h-13 rounded-full bg-surface-raised font-display text-button font-extrabold text-ink">
               Start a new game
             </AlertDialogTrigger>
             <AlertDialogBackdrop className="fixed inset-0 bg-scrim" />
-            <AlertDialogContent className="fixed inset-x-0 top-auto bottom-0 m-0 flex w-full max-w-none flex-col items-center gap-3.5 rounded-t-panel border-t-2 border-ink bg-surface px-5 pt-3.5 pb-[max(34px,env(safe-area-inset-bottom))] text-center text-ink lg:inset-auto lg:top-1/2 lg:left-1/2 lg:max-w-md lg:-translate-1/2 lg:rounded-panel lg:border-2 lg:p-6">
+            <AlertDialogContent className="fixed inset-x-0 top-auto bottom-0 m-0 flex w-full max-w-none flex-col items-center gap-3.5 rounded-t-panel bg-surface px-5 pt-3.5 pb-[max(34px,env(safe-area-inset-bottom))] text-center text-ink lg:inset-auto lg:top-1/2 lg:left-1/2 lg:max-w-md lg:-translate-1/2 lg:rounded-panel lg:p-6">
               <span aria-hidden="true" className="h-1.25 w-11 rounded-full bg-line-locked lg:hidden" />
-              <AlertDialogTitle className="font-display text-title font-semibold">Start a new game?</AlertDialogTitle>
+              <AlertDialogTitle className="font-display text-title font-extrabold">Start a new game?</AlertDialogTitle>
               <AlertDialogDescription className="text-body text-ink-soft">
                 Your {difficultyNames[saved.game.difficulty]} puzzle ({clock(saved.seconds)}, {squaresLeft(saved.game)} squares left) will be lost, and its
                 flower won&apos;t bloom.
@@ -84,7 +83,7 @@ export default function Home() {
               <div className="mt-1.5 flex w-full flex-col gap-3.5">
                 <AlertDialogClose
                   action={() => router.push(`/play/${saved.game.difficulty}`)}
-                  className="press-lg min-h-14 rounded-full bg-leaf font-display text-button-lg font-semibold text-on-leaf"
+                  className="press min-h-14 rounded-full bg-leaf font-display text-button-lg font-extrabold text-on-leaf"
                 >
                   Keep playing
                 </AlertDialogClose>
@@ -93,7 +92,7 @@ export default function Home() {
                     save(null);
                     router.push("/new");
                   }}
-                  className="press-md min-h-13 rounded-full bg-coral-soft font-display text-button font-semibold text-ink"
+                  className="press min-h-13 rounded-full bg-coral-soft font-display text-button font-extrabold text-ink"
                 >
                   Yes, start fresh
                 </AlertDialogClose>
@@ -101,28 +100,28 @@ export default function Home() {
             </AlertDialogContent>
           </AlertDialog>
         )}
-        <Link href="/statistics" className="press-md grid min-h-13 place-items-center rounded-full bg-sun-pale font-display text-button font-semibold text-ink">
+        <Link href="/statistics" className="press grid min-h-13 place-items-center rounded-full bg-sun-pale font-display text-button font-extrabold text-ink">
           Statistics
         </Link>
       </div>
 
       <Link
         href="/shop"
-        className="mt-auto overflow-hidden rounded-panel border-2 border-line bg-surface-raised text-ink hover:border-line-locked lg:order-last lg:col-span-2 lg:mt-0"
+        className="press mt-auto flex flex-col gap-2.5 rounded-panel bg-surface-raised p-2.5 text-ink lg:order-last lg:col-span-2 lg:mt-0"
       >
-        <span className="flex items-baseline justify-between px-4 pt-4">
-          <span className="font-display text-section font-semibold">Your garden</span>
+        <span className="flex items-baseline justify-between px-2.5 pt-1.5">
+          <span className="font-display text-section font-extrabold">Your garden</span>
           <span className="text-meta font-extrabold text-leaf">
             {count} {count === 1 ? "flower" : "flowers"} · Shop
           </span>
         </span>
-        {totalWins(progress) === 0 && <span className="block px-4 pt-2 text-meta text-ink-muted">Your first flower blooms when you solve a puzzle.</span>}
-        <Scene progress={progress} className="aspect-2/1 lg:aspect-4/1" />
+        {totalWins(progress) === 0 && <span className="px-2.5 text-meta text-ink-muted">Your first flower blooms when you solve a puzzle.</span>}
+        <Scene progress={progress} className="aspect-2/1 rounded-card lg:aspect-4/1" />
       </Link>
 
-      <Link href="/stickers" className="flex flex-col gap-2.5 rounded-panel border-2 border-line bg-surface-raised px-4 py-3.5 text-ink hover:border-line-locked">
+      <Link href="/stickers" className="press flex flex-col gap-2.5 rounded-panel bg-surface-raised px-4 py-3.5 text-ink">
         <span className="flex items-baseline justify-between">
-          <span className="font-display text-section font-semibold">My stickers</span>
+          <span className="font-display text-section font-extrabold">My stickers</span>
           <span className="text-meta font-extrabold text-leaf">
             {collected} of {stickers.length} · See all
           </span>
@@ -139,7 +138,7 @@ export default function Home() {
 
 function PlayIcon() {
   return (
-    <span aria-hidden="true" className="grid size-11.5 place-items-center rounded-full border-2 border-ink bg-surface">
+    <span aria-hidden="true" className="grid size-11.5 place-items-center rounded-full bg-surface-raised">
       <svg width="18" height="18" viewBox="0 0 24 24" className="fill-leaf stroke-leaf" strokeWidth="2" strokeLinejoin="round">
         <path d="M8 5 L19 12 L8 19z" />
       </svg>
@@ -149,7 +148,7 @@ function PlayIcon() {
 
 function PlusIcon() {
   return (
-    <span aria-hidden="true" className="grid size-11.5 place-items-center rounded-full border-2 border-ink bg-surface">
+    <span aria-hidden="true" className="grid size-11.5 place-items-center rounded-full bg-surface-raised">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="stroke-leaf" strokeWidth="3" strokeLinecap="round">
         <path d="M12 5 V19 M5 12 H19" />
       </svg>

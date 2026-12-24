@@ -21,22 +21,23 @@ export default function Shop() {
   const missing = current ? current.price - balance : 0;
 
   return (
-    <main className="mx-auto flex w-full max-w-[430px] flex-1 flex-col gap-3.5 px-4 pt-4 pb-8 lg:max-w-[1000px] lg:px-8 lg:pt-8">
+    <main data-tone="sun" className="mx-auto flex w-full max-w-[430px] flex-1 flex-col gap-3.5 px-4 pt-15 pb-8 lg:max-w-[1000px] lg:px-8 lg:pt-18">
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[calc(env(safe-area-inset-top)+44px)] bg-[url(/art/awning.svg)] bg-size-[88px_44px] bg-bottom bg-repeat-x" />
       <header className="flex items-center gap-3.5">
-        <Link href="/garden" aria-label="Back to garden" className="press-md grid size-11 shrink-0 place-items-center rounded-full bg-surface-raised text-ink">
+        <Link href="/garden" aria-label="Back to garden" className="press grid size-11 shrink-0 place-items-center rounded-full bg-surface-raised text-ink">
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
             <path d="M15 5 L8 12 L15 19" />
           </svg>
         </Link>
         <div className="flex flex-col">
-          <h1 className="font-display text-title font-semibold">Garden shop</h1>
+          <h1 className="font-display text-title font-extrabold">Garden shop</h1>
           <p aria-live="polite" className="text-meta text-ink-muted">
             {amount(balance)} to spend
           </p>
         </div>
       </header>
 
-      <div className="overflow-hidden rounded-panel border-2 border-line bg-surface-raised">
+      <div className="overflow-hidden rounded-panel border-10 border-surface-raised">
         <Scene progress={progress} className="aspect-2/1 lg:aspect-4/1" />
       </div>
       <p className="text-meta text-ink-muted">Every puzzle you solve grows a flower. Swap them for something nice.</p>
@@ -49,7 +50,7 @@ export default function Shop() {
               <button
                 type="button"
                 onClick={() => setOpen(d.id)}
-                className="flex w-full cursor-pointer flex-col items-center gap-1.5 rounded-tile border-2 border-line bg-surface-raised px-1 pt-2.5 pb-2 font-display text-label font-semibold hover:brightness-97 active:brightness-93"
+                className="flex w-full cursor-pointer flex-col items-center gap-1.5 rounded-tile bg-surface-raised px-1 pt-2.5 pb-2 font-display text-label font-extrabold hover:brightness-97 active:brightness-93"
               >
                 <img src={d.art} alt="" className="size-16 object-contain" />
                 {d.name}
@@ -64,12 +65,12 @@ export default function Shop() {
 
       <Dialog open={Boolean(current)} onOpenChange={(isOpen) => !isOpen && setOpen(null)}>
         <DialogBackdrop className="fixed inset-0 bg-scrim" />
-        <DialogContent className="fixed inset-x-0 top-auto bottom-0 m-0 flex w-full max-w-none flex-col items-center gap-3 rounded-t-panel border-t-2 border-ink bg-surface px-5 pt-3.5 pb-[max(34px,env(safe-area-inset-bottom))] text-center text-ink lg:inset-auto lg:top-1/2 lg:left-1/2 lg:max-w-md lg:-translate-1/2 lg:rounded-panel lg:border-2 lg:p-6">
+        <DialogContent className="fixed inset-x-0 top-auto bottom-0 m-0 flex w-full max-w-none flex-col items-center gap-3 rounded-t-panel bg-surface px-5 pt-3.5 pb-[max(34px,env(safe-area-inset-bottom))] text-center text-ink lg:inset-auto lg:top-1/2 lg:left-1/2 lg:max-w-md lg:-translate-1/2 lg:rounded-panel lg:p-6">
           {current && (
             <>
               <span aria-hidden="true" className="h-1.25 w-11 rounded-full bg-line-locked lg:hidden" />
               <img src={current.art} alt="" className="size-32 object-contain" />
-              <DialogTitle className="font-display text-title font-semibold">{current.name}</DialogTitle>
+              <DialogTitle className="font-display text-title font-extrabold">{current.name}</DialogTitle>
               <DialogDescription className="text-body text-ink-soft">
                 {owned
                   ? hidden
@@ -83,7 +84,7 @@ export default function Shop() {
                 {owned ? (
                   <DialogClose
                     action={() => toggleDecoration(current.id)}
-                    className="press-lg min-h-14 rounded-full bg-leaf font-display text-button-lg font-semibold text-on-leaf"
+                    className="press min-h-14 rounded-full bg-leaf font-display text-button-lg font-extrabold text-on-leaf"
                   >
                     {hidden ? "Put it in my garden" : "Put it away"}
                   </DialogClose>
@@ -95,13 +96,13 @@ export default function Shop() {
                         buyDecoration(current.id);
                         playSound("sticker");
                       }}
-                      className="press-lg min-h-14 rounded-full bg-leaf font-display text-button-lg font-semibold text-on-leaf"
+                      className="press min-h-14 rounded-full bg-leaf font-display text-button-lg font-extrabold text-on-leaf"
                     >
                       Swap {amount(current.price)}
                     </DialogClose>
                   )
                 )}
-                <DialogClose className="press-md min-h-13 rounded-full bg-surface-raised font-display text-button font-semibold text-ink">Back to the shop</DialogClose>
+                <DialogClose className="press min-h-13 rounded-full bg-surface-raised font-display text-button font-extrabold text-ink">Back to the shop</DialogClose>
               </div>
             </>
           )}

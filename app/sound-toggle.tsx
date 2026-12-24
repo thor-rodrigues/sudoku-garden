@@ -10,7 +10,7 @@ export default function SoundToggle({ className = "" }: { className?: string }) 
       aria-label="Music"
       aria-pressed={on}
       onClick={() => setMusic(!on)}
-      className={`press-md grid size-11 place-items-center rounded-full bg-surface-raised text-ink ${className}`}
+      className={`press grid size-11 place-items-center rounded-full bg-surface-raised text-ink ${className}`}
     >
       <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M4 9 H8 L13 5 V19 L8 15 H4z" fill="currentColor" />
